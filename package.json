@@ -9,19 +9,17 @@
     "dev": "react-router dev",
     "lint": "eslint --ignore-path .gitignore --cache --cache-location ./node_modules/.cache/eslint .",
     "start": "wrangler pages dev ./build/client",
-    "typecheck": "react-router typegen && tsc"
+    "typecheck": "react-router typegen && tsc",
+    "resume:preview": "scripts/resume-preview.sh"
   },
   "dependencies": {
-    "lodash.throttle": "^4.1.1",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
-    "react-pdf": "^11.1.0",
     "react-router": "^8.5.3"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261201.1",
     "@react-router/dev": "^8.5.3",
-    "@types/lodash.throttle": "^4.1.9",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@typescript-eslint/eslint-plugin": "^6.7.4",

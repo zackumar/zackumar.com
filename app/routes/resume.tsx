@@ -1,58 +1,34 @@
 import Footer from '~/components/Footer';
 import Header from '~/components/Header';
 import { WebFrame } from '~/components/WebFrame';
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import throttle from 'lodash.throttle';
+import { RESUME_PDF_PATH } from '~/constants/navigation';
 
 import type { LinksFunction } from 'react-router';
 
-import textLayer from 'react-pdf/dist/Page/TextLayer.css?url';
-import annotationLayer from 'react-pdf/dist/Page/AnnotationLayer.css?url';
 import stylesheet from '~/global.css?url';
 
 export const links: LinksFunction = () => [
   { rel: 'stylesheet', href: stylesheet },
-  { rel: 'stylesheet', href: textLayer },
-  { rel: 'stylesheet', href: annotationLayer },
 ];
 
-const ResumePdf = lazy(() => import('~/components/ResumePdf'));
-
 export default function Resume() {
-  const [initialWidth, setInitialWidth] = useState(0);
-  const pdfWrapper = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const setPdfSize = () => {
-      if (pdfWrapper.current) {
-        setInitialWidth(pdfWrapper.current.getBoundingClientRect().width);
-      }
-    };
-    const onResize = throttle(setPdfSize, 500);
-
-    window.addEventListener('resize', onResize);
-    setPdfSize();
-    return () => {
-      onResize.cancel();
-      window.removeEventListener('resize', onResize);
-    };
-  }, []);
-
   return (
     <main className="container mx-auto flex min-h-screen max-w-5xl flex-col p-5 pb-16 text-black dark:text-white">
       <Header />
       <div>
         <section className="container relative mx-auto space-y-8">
-          <div ref={pdfWrapper} className="w-500">
-            <WebFrame title="resume.pdf" className="min-h-[500px] w-full">
-              {/* Width is only measured after mount, so the PDF never renders during pre-rendering. */}
-              {initialWidth > 0 && (
-                <Suspense fallback={null}>
-                  <ResumePdf file="/files/resume.pdf" width={initialWidth} />
-                </Suspense>
-              )}
-            </WebFrame>
-          </div>
+          <WebFrame title="resume.pdf" className="w-full">
+            {/* Pre-rendered from the PDF by `npm run resume:preview`. */}
+            <a href={RESUME_PDF_PATH} target="_blank" rel="noopener noreferrer">
+              <img
+                src="/assets/images/resume.webp"
+                width={2000}
+                height={2589}
+                alt="Zack Umar's resume. Open the PDF for the full text."
+                className="mx-auto h-auto w-full bg-white"
+              />
+            </a>
+          </WebFrame>
 
           <div className="relative mx-auto py-1">
             <svg
@@ -66,7 +42,7 @@ export default function Resume() {
             <div className="relative mx-auto max-w-fit">
               <a
                 className="relative col-span-2 block w-fit transform flex-row items-center justify-center space-x-1 rounded-full bg-pink-300 px-5 py-3 text-black shadow duration-100 ease-in-out hover:-translate-y-0.5 hover:scale-105"
-                href="/files/resume.pdf"
+                href={RESUME_PDF_PATH}
                 target="_blank"
                 rel="noopener noreferrer"
               >

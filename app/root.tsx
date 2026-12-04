@@ -30,12 +30,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const [isDarkMode, setIsDarkMode] = useState(true);
 
   useEffect(() => {
-    setIsDarkMode(
-      (typeof document !== 'undefined' &&
-        localStorage.getItem('theme') === 'dark') ||
-        (!('theme' in localStorage) &&
-          matchMedia('(prefers-color-scheme: dark)').matches)
-    );
+    setIsDarkMode(localStorage.getItem('theme') !== 'light');
   }, []);
 
   return (

@@ -4,17 +4,10 @@ import { useEffect, useState } from 'react';
 import SunSVG from '~/assets/SunSVG';
 
 export default function Header() {
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(true);
 
   useEffect(() => {
-    if (typeof document !== 'undefined') {
-      setIsDarkMode(
-        (typeof document !== 'undefined' &&
-          localStorage.getItem('theme') === 'dark') ||
-          (!('theme' in localStorage) &&
-            matchMedia('(prefers-color-scheme: dark)').matches)
-      );
-    }
+    setIsDarkMode(localStorage.getItem('theme') !== 'light');
   }, [isDarkMode]);
 
   return (

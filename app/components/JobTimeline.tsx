@@ -58,7 +58,7 @@ export function Job({ job }: { job: Job }) {
       </p>
       <div className="pl-12 col-span-2 relative">
         <span className="rounded-full border-2 bg-white dark:bg-zinc-900 border-gray-300 w-5 h-5 absolute mt-1 -ml-10"></span>
-        <h3 className="text-rainbow font-bold text-xl">
+        <h3 className="text-rainbow w-fit font-bold text-xl">
           {job.position} @ {job.company.replace(/-/g, '\u2011')}
         </h3>
         <p className="text-sm text-gray-500 dark:text-gray-200">

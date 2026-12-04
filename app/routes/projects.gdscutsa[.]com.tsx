@@ -1,16 +1,10 @@
 import Header from '~/components/Header';
 
-import type { LinksFunction } from 'react-router';
 import Footer from '~/components/Footer';
 import ExternalSVG from '~/assets/ExternalSVG';
 import GithubSVG from '~/assets/GithubSVG';
 import { WebFrame } from '~/components/WebFrame';
 
-import rainbow from '~/global.css?url';
-
-export const links: LinksFunction = () => {
-  return [{ rel: 'stylesheet', href: rainbow }];
-};
 
 export default function Projects() {
   return (
@@ -73,19 +67,19 @@ export default function Projects() {
         <section className="flex flex-col items-center justify-center">
           <a
             className="flex flex-row items-center text-lg font-semibold hover:scale-105"
-            href="https://gdscutsa.com"
+            href="https://gdscutsa-com.pages.dev"
           >
             <span className="text-rainbow">Visit it here!</span>
-            <ExternalSVG className="h-6 w-6 fill-white" />
+            <ExternalSVG className="h-6 w-6 fill-black dark:fill-white" />
           </a>
           <p>or</p>
           <a
             className="flex flex-row items-center space-x-2 text-lg font-semibold hover:scale-105"
             href="https://github.com/gdscutsa/gdscutsa.com"
           >
-            <GithubSVG className="h-6 w-6 fill-white" />
+            <GithubSVG className="h-6 w-6 fill-black dark:fill-white" />
             <span className="text-rainbow">Look at the code here!</span>
-            <ExternalSVG className="h-6 w-6 fill-white" />
+            <ExternalSVG className="h-6 w-6 fill-black dark:fill-white" />
           </a>
         </section>
       </div>

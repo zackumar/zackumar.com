@@ -1,14 +1,13 @@
-import { Document, Page, pdfjs } from 'react-pdf';
 import Footer from '~/components/Footer';
 import Header from '~/components/Header';
 import { WebFrame } from '~/components/WebFrame';
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import throttle from 'lodash.throttle';
 
-import { LinksFunction } from '@remix-run/cloudflare';
+import type { LinksFunction } from 'react-router';
 
 import textLayer from 'react-pdf/dist/Page/TextLayer.css?url';
-import annotationLayer from 'react-pdf/dist/esm/Page/AnnotationLayer.css?url';
+import annotationLayer from 'react-pdf/dist/Page/AnnotationLayer.css?url';
 import stylesheet from '~/global.css?url';
 
 export const links: LinksFunction = () => [
@@ -17,27 +16,25 @@ export const links: LinksFunction = () => [
   { rel: 'stylesheet', href: annotationLayer },
 ];
 
-pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.js`;
-const options = {
-  standardFontDataUrl: `https://unpkg.com/pdfjs-dist@${pdfjs.version}/standard_fonts`,
-  cMapUrl: `https://unpkg.com/pdfjs-dist@${pdfjs.version}/cmaps/`,
-};
+const ResumePdf = lazy(() => import('~/components/ResumePdf'));
 
 export default function Resume() {
   const [initialWidth, setInitialWidth] = useState(0);
   const pdfWrapper = useRef<HTMLDivElement | null>(null);
 
-  const setPdfSize = () => {
-    if (pdfWrapper && pdfWrapper.current) {
-      setInitialWidth(pdfWrapper.current.getBoundingClientRect().width);
-    }
-  };
-
   useEffect(() => {
-    window.addEventListener('resize', throttle(setPdfSize, 500));
+    const setPdfSize = () => {
+      if (pdfWrapper.current) {
+        setInitialWidth(pdfWrapper.current.getBoundingClientRect().width);
+      }
+    };
+    const onResize = throttle(setPdfSize, 500);
+
+    window.addEventListener('resize', onResize);
     setPdfSize();
     return () => {
-      window.removeEventListener('resize', throttle(setPdfSize, 500));
+      onResize.cancel();
+      window.removeEventListener('resize', onResize);
     };
   }, []);
 
@@ -48,18 +45,12 @@ export default function Resume() {
         <section className="container relative mx-auto space-y-8">
           <div ref={pdfWrapper} className="w-500">
             <WebFrame title="resume.pdf" className="min-h-[500px] w-full">
-              <Document
-                options={options}
-                file="/files/resume.pdf"
-                className="mx-auto w-fit"
-              >
-                <Page
-                  pageNumber={1}
-                  renderAnnotationLayer={false}
-                  renderTextLayer={true}
-                  width={initialWidth}
-                />
-              </Document>
+              {/* Width is only measured after mount, so the PDF never renders during pre-rendering. */}
+              {initialWidth > 0 && (
+                <Suspense fallback={null}>
+                  <ResumePdf file="/files/resume.pdf" width={initialWidth} />
+                </Suspense>
+              )}
             </WebFrame>
           </div>
 

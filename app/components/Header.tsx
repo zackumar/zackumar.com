@@ -1,4 +1,4 @@
-import { Link, NavLink } from '@remix-run/react';
+import { Link, NavLink } from 'react-router';
 import { Navigation } from '~/constants/navigation';
 import { useEffect, useState } from 'react';
 import SunSVG from '~/assets/SunSVG';

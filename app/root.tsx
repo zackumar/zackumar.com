@@ -1,11 +1,12 @@
-import type { MetaFunction, LinksFunction } from '@remix-run/cloudflare';
 import {
+  type LinksFunction,
+  type MetaFunction,
   Links,
   Meta,
   Outlet,
   Scripts,
   ScrollRestoration,
-} from '@remix-run/react';
+} from 'react-router';
 import { useEffect, useState } from 'react';
 
 import stylesheet from '~/tailwind.css?url';

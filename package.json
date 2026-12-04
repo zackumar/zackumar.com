@@ -4,38 +4,26 @@
   "sideEffects": false,
   "type": "module",
   "scripts": {
-    "build": "remix vite:build",
+    "build": "react-router build && cp build/client/__spa-fallback.html build/client/404.html",
     "deploy": "wrangler pages deploy ./build/client",
-    "dev": "remix vite:dev",
+    "dev": "react-router dev",
     "lint": "eslint --ignore-path .gitignore --cache --cache-location ./node_modules/.cache/eslint .",
     "start": "wrangler pages dev ./build/client",
-    "typecheck": "tsc",
-    "typegen": "wrangler types"
+    "typecheck": "react-router typegen && tsc"
   },
   "dependencies": {
-    "@portabletext/react": "^3.0.15",
-    "@react-pdf/renderer": "^3.4.2",
-    "@remix-run/cloudflare": "^2.8.1",
-    "@remix-run/cloudflare-pages": "^2.8.1",
-    "@remix-run/react": "^2.8.1",
-    "@sanity/client": "^6.15.9",
-    "@sanity/image-url": "^1.0.2",
-    "@sanity/overlays": "^2.3.31",
-    "@sanity/react-loader": "^1.9.6",
-    "groq": "^3.36.4",
-    "isbot": "^4.1.0",
     "lodash.throttle": "^4.1.1",
-    "miniflare": "^3.20231030.4",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-pdf": "^7.7.1"
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-pdf": "^11.1.0",
+    "react-router": "^8.5.3"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20230518.0",
-    "@remix-run/dev": "^2.8.1",
+    "@cloudflare/workers-types": "^5.20261201.1",
+    "@react-router/dev": "^8.5.3",
     "@types/lodash.throttle": "^4.1.9",
-    "@types/react": "^18.2.20",
-    "@types/react-dom": "^18.2.7",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
     "@typescript-eslint/eslint-plugin": "^6.7.4",
     "@typescript-eslint/parser": "^6.7.4",
     "autoprefixer": "^10.4.19",
@@ -45,15 +33,14 @@
     "eslint-plugin-jsx-a11y": "^6.7.1",
     "eslint-plugin-react": "^7.33.2",
     "eslint-plugin-react-hooks": "^4.6.0",
-    "node-fetch": "^3.3.2",
     "postcss": "^8.4.38",
     "tailwindcss": "^3.4.3",
     "typescript": "^5.1.6",
-    "vite": "^5.1.0",
-    "vite-tsconfig-paths": "^4.2.1",
-    "wrangler": "^3.24.0"
+    "vite": "^7.0.0",
+    "vite-tsconfig-paths": "^5.1.0",
+    "wrangler": "^4.0.0"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=22.22.0"
   }
 }

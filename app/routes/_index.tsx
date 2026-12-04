@@ -1,4 +1,4 @@
-import { Link } from '@remix-run/react';
+import { Link } from 'react-router';
 import Header from '~/components/Header';
 import Footer from '~/components/Footer';
 import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from '~/constants/links';
@@ -9,13 +9,8 @@ import { WebFrame } from '~/components/WebFrame';
 import { RESUME_PATH } from '~/constants/navigation';
 import ExternalSVG from '~/assets/ExternalSVG';
 import JobTimeline from '~/components/JobTimeline';
-import { LinksFunction, LoaderFunction } from '@remix-run/cloudflare';
+import type { LinksFunction } from 'react-router';
 import { jobs } from '~/constants/work';
-
-export const loader: LoaderFunction = async ({ context }) => {
-  console.log(context.cloudflare.env);
-  return null;
-};
 
 import rainbow from '~/global.css?url';
 

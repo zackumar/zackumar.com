@@ -1,6 +1,6 @@
 import Header from '~/components/Header';
 
-import type { LinksFunction } from '@remix-run/cloudflare';
+import type { LinksFunction } from 'react-router';
 import Footer from '~/components/Footer';
 import ExternalSVG from '~/assets/ExternalSVG';
 import GithubSVG from '~/assets/GithubSVG';

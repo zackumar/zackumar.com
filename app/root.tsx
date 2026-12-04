@@ -7,7 +7,6 @@ import {
   Scripts,
   ScrollRestoration,
 } from 'react-router';
-import { useEffect, useState } from 'react';
 
 import stylesheet from '~/tailwind.css?url';
 
@@ -21,31 +20,30 @@ export const meta: MetaFunction = () => {
     {
       name: 'description',
       content:
-        "Hi, I'm Zackarya (Zack) Umar, computer science student and aspiring software engineer",
+        "Hi, I'm Zackarya (Zack) Umar, software engineer and all around tech nerd.",
     },
   ];
 };
 
+// Runs before first paint so the page never flashes the wrong theme. Keep in
+// sync with the toggle in components/Header.tsx.
+const themeScript = `
+  try {
+    const theme = localStorage.getItem('theme');
+    const dark = theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+  } catch {}
+`;
+
 export function Layout({ children }: { children: React.ReactNode }) {
-  const [isDarkMode, setIsDarkMode] = useState(true);
-
-  useEffect(() => {
-    setIsDarkMode(
-      (typeof document !== 'undefined' &&
-        localStorage.getItem('theme') === 'dark') ||
-        (!('theme' in localStorage) &&
-          matchMedia('(prefers-color-scheme: dark)').matches)
-    );
-  }, []);
-
   return (
-    <html
-      lang="en"
-      className={`${isDarkMode ? 'dark' : ''} h-full scroll-smooth`}
-    >
+    // The theme script adds `dark` to <html> before React hydrates.
+    <html lang="en" className="h-full scroll-smooth" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {/* eslint-disable-next-line @eslint-react/dom-no-dangerously-set-innerhtml -- static string, no user input */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <Meta />
         <Links />
       </head>

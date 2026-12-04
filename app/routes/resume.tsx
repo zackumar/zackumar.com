@@ -1,14 +1,87 @@
 import Footer from '~/components/Footer';
 import Header from '~/components/Header';
 import { WebFrame } from '~/components/WebFrame';
+import EmailSVG from '~/assets/EmailSVG';
+import GithubSVG from '~/assets/GithubSVG';
+import LinkedinSVG from '~/assets/LinkedinSVG';
+import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from '~/constants/links';
 import { RESUME_PDF_PATH } from '~/constants/navigation';
+import {
+  type ResumeEntry,
+  education,
+  experience,
+  extracurriculars,
+  skills,
+} from '~/constants/resume';
 
-import type { LinksFunction } from 'react-router';
+import type { MetaFunction } from 'react-router';
 
-import stylesheet from '~/global.css?url';
 
-export const links: LinksFunction = () => [
-  { rel: 'stylesheet', href: stylesheet },
+export const meta: MetaFunction = () => [
+  { title: 'Resume | Zack Umar' },
+  {
+    name: 'description',
+    content:
+      "Zack Umar's resume: software engineer at USAA, UTSA computer science graduate.",
+  },
+];
+
+const monthYear = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+function formatRange(start: Date, end?: Date) {
+  return `${monthYear.format(start)} – ${end ? monthYear.format(end) : 'Present'}`;
+}
+
+function Section({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="space-y-5">
+      <h2 className="border-b border-gray-300 pb-1 text-sm font-semibold uppercase tracking-widest text-gray-500">
+        {title}
+      </h2>
+      {children}
+    </section>
+  );
+}
+
+function Entry({ entry }: { entry: ResumeEntry }) {
+  return (
+    <article>
+      <div className="flex flex-col justify-between gap-x-4 sm:flex-row sm:items-baseline">
+        <h3 className="font-bold">
+          {entry.title}{' '}
+          <span className="font-normal text-gray-500">@</span>{' '}
+          <span className="text-rainbow">{entry.organization}</span>
+        </h3>
+        <p className="shrink-0 text-sm text-gray-500">
+          {formatRange(entry.start, entry.end)}
+        </p>
+      </div>
+      {entry.location && (
+        <p className="text-sm text-gray-500">{entry.location}</p>
+      )}
+      <ul className="mt-2 list-disc space-y-1 pl-5 marker:text-pink-300">
+        {entry.highlights.map((highlight) => (
+          <li key={highlight}>{highlight}</li>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
+const contactLinks = [
+  { href: `mailto:${CONTACT_EMAIL}`, label: CONTACT_EMAIL, Icon: EmailSVG },
+  { href: GITHUB_URL, label: 'github.com/zackumar', Icon: GithubSVG },
+  { href: LINKEDIN_URL, label: 'linkedin.com/in/zackumar', Icon: LinkedinSVG },
 ];
 
 export default function Resume() {
@@ -18,16 +91,82 @@ export default function Resume() {
       <div>
         <section className="container relative mx-auto space-y-8">
           <WebFrame title="resume.pdf" className="w-full">
-            {/* Pre-rendered from the PDF by `npm run resume:preview`. */}
-            <a href={RESUME_PDF_PATH} target="_blank" rel="noopener noreferrer">
-              <img
-                src="/assets/images/resume.webp"
-                width={2000}
-                height={2589}
-                alt="Zack Umar's resume. Open the PDF for the full text."
-                className="mx-auto h-auto w-full bg-white"
-              />
-            </a>
+            <div className="rainbow-light space-y-10 px-6 py-10 text-black sm:px-12 md:px-16">
+              <header className="space-y-3 text-center">
+                <h1 className="text-3xl font-bold sm:text-4xl">Zackarya Umar</h1>
+                <p className="text-gray-600">Software Engineer</p>
+                <ul className="flex flex-col items-center justify-center gap-x-6 gap-y-2 text-sm sm:flex-row sm:flex-wrap">
+                  {contactLinks.map(({ href, label, Icon }) => (
+                    <li key={href}>
+                      <a
+                        href={href}
+                        className="flex items-center gap-2 hover:text-sky-500 hover:fill-sky-500"
+                        {...(href.startsWith('http')
+                          ? { target: '_blank', rel: 'noopener noreferrer' }
+                          : {})}
+                      >
+                        <Icon className="h-auto w-4" aria-hidden="true" />
+                        {label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </header>
+
+              <Section title="Experience">
+                {experience.map((entry) => (
+                  <Entry
+                    key={`${entry.organization}-${entry.title}-${entry.start.toISOString()}`}
+                    entry={entry}
+                  />
+                ))}
+              </Section>
+
+              <Section title="Education">
+                {education.map((school) => (
+                  <article key={school.school}>
+                    <div className="flex flex-col justify-between gap-x-4 sm:flex-row sm:items-baseline">
+                      <h3 className="font-bold">{school.school}</h3>
+                      <p className="shrink-0 text-sm text-gray-500">
+                        {monthYear.format(school.graduated)}
+                      </p>
+                    </div>
+                    <p>{school.degree}</p>
+                    <ul className="mt-1 list-disc pl-5 marker:text-pink-300">
+                      {school.details.map((detail) => (
+                        <li key={detail}>{detail}</li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </Section>
+
+              <Section title="Extracurriculars">
+                {extracurriculars.map((entry) => (
+                  <Entry key={entry.organization} entry={entry} />
+                ))}
+              </Section>
+
+              <Section title="Skills">
+                <dl className="space-y-3">
+                  {skills.map(({ label, items }) => (
+                    <div key={label} className="sm:flex sm:gap-4">
+                      <dt className="w-32 shrink-0 font-bold">{label}</dt>
+                      <dd className="mt-1 flex flex-wrap gap-2 sm:mt-0">
+                        {items.map((item) => (
+                          <span
+                            key={item}
+                            className="rounded-full border border-gray-300 px-2.5 py-0.5 text-sm"
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </Section>
+            </div>
           </WebFrame>
 
           <div className="relative mx-auto py-1">
@@ -41,7 +180,7 @@ export default function Resume() {
             </svg>
             <div className="relative mx-auto max-w-fit">
               <a
-                className="relative col-span-2 block w-fit transform flex-row items-center justify-center space-x-1 rounded-full bg-pink-300 px-5 py-3 text-black shadow duration-100 ease-in-out hover:-translate-y-0.5 hover:scale-105"
+                className="relative col-span-2 block w-fit transform flex-row items-center justify-center space-x-1 rounded-full bg-pink-300 px-5 py-3 text-black shadow-sm duration-100 ease-in-out hover:-translate-y-0.5 hover:scale-105"
                 href={RESUME_PDF_PATH}
                 target="_blank"
                 rel="noopener noreferrer"

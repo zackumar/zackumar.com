@@ -1,21 +1,28 @@
 import { Link, NavLink } from 'react-router';
 import { Navigation } from '~/constants/navigation';
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import SunSVG from '~/assets/SunSVG';
 
-export default function Header() {
-  const [isDarkMode, setIsDarkMode] = useState(false);
+// The `dark` class on <html> is the single source of truth for the theme. It's
+// set before paint by the script in root.tsx and changed by the toggle below.
+function subscribeToTheme(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['class'],
+  });
+  return () => observer.disconnect();
+}
 
-  useEffect(() => {
-    if (typeof document !== 'undefined') {
-      setIsDarkMode(
-        (typeof document !== 'undefined' &&
-          localStorage.getItem('theme') === 'dark') ||
-          (!('theme' in localStorage) &&
-            matchMedia('(prefers-color-scheme: dark)').matches)
-      );
-    }
-  }, [isDarkMode]);
+const getIsDarkMode = () => document.documentElement.classList.contains('dark');
+
+export default function Header() {
+  // Pre-rendered pages don't know the visitor's theme; assume dark until hydrated.
+  const isDarkMode = useSyncExternalStore(
+    subscribeToTheme,
+    getIsDarkMode,
+    () => true
+  );
 
   return (
     <header className="flex flex-row justify-between pb-5">
@@ -57,12 +64,12 @@ export default function Header() {
           <li>
             <button
               className="flex items-center fill-sky-600 dark:fill-sky-400"
+              aria-label={
+                isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'
+              }
               onClick={() => {
-                if (typeof document !== 'undefined') {
-                  localStorage.setItem('theme', isDarkMode ? 'light' : 'dark');
-                  document.documentElement.classList.toggle('dark');
-                  setIsDarkMode(!isDarkMode);
-                }
+                localStorage.setItem('theme', isDarkMode ? 'light' : 'dark');
+                document.documentElement.classList.toggle('dark', !isDarkMode);
               }}
             >
               {isDarkMode ? (

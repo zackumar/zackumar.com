@@ -9,14 +9,8 @@ import { WebFrame } from '~/components/WebFrame';
 import { RESUME_PATH } from '~/constants/navigation';
 import ExternalSVG from '~/assets/ExternalSVG';
 import JobTimeline from '~/components/JobTimeline';
-import type { LinksFunction } from 'react-router';
 import { jobs } from '~/constants/work';
 
-import rainbow from '~/global.css?url';
-
-export const links: LinksFunction = () => [
-  { rel: 'stylesheet', href: rainbow },
-];
 
 export default function Index() {
   return (
@@ -24,7 +18,7 @@ export default function Index() {
       <Header />
       <div className="space-y-5">
         <section className="grid w-full grid-cols-1 gap-y-5 md:grid-cols-3 md:gap-5">
-          <div className="relative col-span-2 flex h-full w-full flex-col rounded-lg bg-gradient-to-br from-cyan-200 via-yellow-100 to-white p-12 shadow-md">
+          <div className="relative col-span-2 flex h-full w-full flex-col rounded-lg bg-linear-to-br from-cyan-200 via-yellow-100 to-white p-12 shadow-md">
             <svg
               className="absolute -left-44 top-32 hidden h-40 w-40 fill-black dark:fill-white lg:block"
               viewBox="0 0 187 165"
@@ -44,7 +38,7 @@ export default function Index() {
             </p>
             <div className="mt-auto grid grid-cols-2 gap-2 sm:flex sm:flex-row sm:items-center sm:gap-0 sm:space-x-4">
               <a
-                className="col-span-2 flex transform flex-row items-center justify-center space-x-1 rounded-full bg-zinc-900 px-5 py-3 text-white shadow duration-100 ease-in-out hover:-translate-y-0.5 hover:scale-105"
+                className="col-span-2 flex transform flex-row items-center justify-center space-x-1 rounded-full bg-zinc-900 px-5 py-3 text-white shadow-sm duration-100 ease-in-out hover:-translate-y-0.5 hover:scale-105"
                 href={`mailto:${CONTACT_EMAIL}`}
               >
                 <span className="fill-white">
@@ -53,7 +47,7 @@ export default function Index() {
                 <span>Contact Me</span>
               </a>
               <a
-                className="flex transform flex-row items-center justify-center space-x-2 rounded-full bg-white fill-black p-3 shadow duration-100 ease-in-out hover:-translate-y-0.5 hover:scale-105 hover:fill-sky-400"
+                className="flex transform flex-row items-center justify-center space-x-2 rounded-full bg-white fill-black p-3 shadow-sm duration-100 ease-in-out hover:-translate-y-0.5 hover:scale-105 hover:fill-sky-400"
                 href={GITHUB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -62,7 +56,7 @@ export default function Index() {
                 <span className="sm:sr-only">GitHub</span>
               </a>
               <a
-                className="flex transform flex-row items-center justify-center space-x-2 rounded-full bg-white fill-black p-3 shadow duration-100 ease-in-out hover:-translate-y-0.5 hover:scale-105 hover:fill-sky-400"
+                className="flex transform flex-row items-center justify-center space-x-2 rounded-full bg-white fill-black p-3 shadow-sm duration-100 ease-in-out hover:-translate-y-0.5 hover:scale-105 hover:fill-sky-400"
                 href={LINKEDIN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -72,7 +66,7 @@ export default function Index() {
               </a>
             </div>
           </div>
-          <div className="-order-1 col-span-1 h-[300px] w-full shadow-md sm:h-[450px] md:order-none">
+          <div className="-order-1 col-span-1 h-[300px] w-full shadow-md sm:h-[450px] md:order-0">
             <WebFrame title="portrait.png" className="h-full">
               <img
                 src="/assets/images/zack.webp"
@@ -118,7 +112,7 @@ export default function Index() {
                   .
                 </p>
                 <Link
-                  className="block w-fit rounded-full bg-black px-5 py-2 text-white shadow transition duration-100 ease-in-out hover:-translate-y-0.5 hover:scale-105 dark:bg-white dark:text-black"
+                  className="block w-fit rounded-full bg-black px-5 py-2 text-white shadow-sm transition duration-100 ease-in-out hover:-translate-y-0.5 hover:scale-105 dark:bg-white dark:text-black"
                   to={RESUME_PATH}
                 >
                   Resume

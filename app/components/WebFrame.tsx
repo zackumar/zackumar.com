@@ -163,6 +163,8 @@ const MAXIMIZED_STYLE: CSSProperties = {
   inset: 12,
   width: 'auto',
   height: 'auto',
+  maxWidth: 'none',
+  maxHeight: 'none',
   margin: 0,
   zIndex: 1000,
 };

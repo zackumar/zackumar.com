@@ -19,7 +19,7 @@ export default function NotFound() {
     <main className="container mx-auto flex min-h-screen max-w-5xl flex-col p-5 pb-16">
       <Header />
       <div className="flex grow items-center justify-center py-10">
-        <WebFrame title="404.html" className="w-full max-w-md">
+        <WebFrame title="404.html" className="h-96 w-full max-w-2xl" canMaximize>
           {/* Styled like a browser's defaults, as if the page had no CSS. */}
           <div className="p-2 font-[Times,'Times_New_Roman',serif] text-base leading-tight">
             <h1 className="my-[0.67em] text-[2em] font-bold">Not Found</h1>

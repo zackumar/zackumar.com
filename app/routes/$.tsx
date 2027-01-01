@@ -20,19 +20,23 @@ export default function NotFound() {
       <Header />
       <div className="flex grow items-center justify-center py-10">
         <WebFrame title="404.html" className="w-full max-w-md">
-          <div className="space-y-5 p-8">
-            <h1 className="text-3xl font-medium">Page not found</h1>
-            <p>
-              There&apos;s nothing at{' '}
-              <span className="break-all font-mono text-sm">{pathname}</span>.
-              It may have moved, or the link might have a typo.
+          {/* Styled like a browser's defaults, as if the page had no CSS. */}
+          <div className="p-2 font-[Times,'Times_New_Roman',serif] text-base leading-tight">
+            <h1 className="my-[0.67em] text-[2em] font-bold">Not Found</h1>
+            <p className="my-[1em]">
+              The requested URL <span className="break-all">{pathname}</span>{' '}
+              was not found on this server.
             </p>
-            <Link
-              className="block w-fit rounded-full bg-black px-5 py-2 text-white shadow-sm transition duration-100 ease-in-out hover:-translate-y-0.5 hover:scale-105"
-              to={HOME_PATH}
-            >
-              Go home
-            </Link>
+            <p className="my-[1em]">
+              <Link
+                className="text-[#0000ee] underline visited:text-[#551a8b] active:text-[#ff0000]"
+                to={HOME_PATH}
+              >
+                Go home
+              </Link>
+            </p>
+            <hr className="my-[0.5em] border-gray-400" />
+            <address className="italic">zackumar.com</address>
           </div>
         </WebFrame>
       </div>

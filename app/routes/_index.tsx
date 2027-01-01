@@ -67,11 +67,11 @@ export default function Index() {
             </div>
           </div>
           <div className="-order-1 col-span-1 h-[300px] w-full sm:h-[450px] md:order-0">
-            <WebFrame title="portrait.png" className="h-full" dragDemo>
+            <WebFrame title="portrait.png" className="h-full" canMaximize dragDemo>
               <img
                 src="/assets/images/zack.webp"
                 alt="Zack Umar"
-                className="h-full w-full object-cover object-center"
+                className="h-full w-full object-cover object-center group-data-maximized/frame:bg-zinc-900 group-data-maximized/frame:object-contain"
               />
             </WebFrame>
           </div>

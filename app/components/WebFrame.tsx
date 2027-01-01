@@ -1,5 +1,6 @@
 import {
   type AnimationEvent,
+  type CSSProperties,
   type PointerEvent,
   useEffect,
   useRef,
@@ -14,6 +15,7 @@ interface WebFrameProps {
   animate?: boolean;
   hint?: boolean;
   scrollY?: boolean;
+  canMaximize?: boolean;
   dragDemo?: boolean; // show a hand dragging this window, once per visit
 }
 
@@ -47,7 +49,7 @@ function markDemoDone() {
 
 // Lets a window be dragged by its title bar. The window is only shifted
 // visually, so the rest of the page keeps its layout.
-function useDrag(dragDemo: boolean) {
+function useDrag(dragDemo: boolean, isMaximized: boolean) {
   const frameRef = useRef<HTMLDivElement>(null);
   const startRef = useRef({ x: 0, y: 0, minX: 0, maxX: 0, minY: 0, maxY: 0 });
   const [offset, setOffset] = useState({ x: 0, y: 0 });
@@ -89,6 +91,7 @@ function useDrag(dragDemo: boolean) {
 
   const titleBarProps = {
     onPointerDown(event: PointerEvent<HTMLDivElement>) {
+      if (isMaximized) return;
       const frame = frameRef.current;
       const page = frame?.closest('main');
       if (!frame || !page || event.button !== 0) return;
@@ -150,9 +153,19 @@ function useDrag(dragDemo: boolean) {
     isMoved,
     isReturning,
     isDemoing,
+    endDemo: () => setIsDemoing(false),
     putBack,
   };
 }
+
+const MAXIMIZED_STYLE: CSSProperties = {
+  position: 'fixed',
+  inset: 12,
+  width: 'auto',
+  height: 'auto',
+  margin: 0,
+  zIndex: 1000,
+};
 
 export function WebFrame({
   title,
@@ -161,20 +174,47 @@ export function WebFrame({
   animate = true,
   hint = false,
   scrollY = false,
+  canMaximize = false,
   dragDemo = false,
   ...props
 }: WebFrameProps) {
   const [isMain, setIsMain] = useState(true);
   const [isRoll, setIsRoll] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  // The window's height before it was maximized, or null when it isn't.
+  const [maximizedFrom, setMaximizedFrom] = useState<number | null>(null);
   const {
     frameProps,
     titleBarProps,
     isMoved,
     isReturning,
     isDemoing,
+    endDemo,
     putBack,
-  } = useDrag(dragDemo);
+  } = useDrag(dragDemo, maximizedFrom !== null);
+  const isMaximized = maximizedFrom !== null;
+
+  const toggleMaximize = () => {
+    endDemo();
+    setMaximizedFrom(
+      isMaximized ? null : (frameProps.ref.current?.offsetHeight ?? 0)
+    );
+  };
+
+  // While maximized, Escape restores the window and the page behind stays put.
+  useEffect(() => {
+    if (!isMaximized) return;
+    const root = document.documentElement;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMaximizedFrom(null);
+    };
+    root.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      root.style.overflow = '';
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isMaximized]);
 
   useEffect(() => {
     if (!isLoading) return;
@@ -182,10 +222,13 @@ export function WebFrame({
     return () => clearTimeout(timeout);
   }, [isLoading]);
 
-  return (
+  const frame = (
     <div
       {...frameProps}
-      className={`relative flex min-h-[200px] min-w-[200px] flex-col rounded-md border border-black bg-white text-black shadow-[5px_5px_0px_0px] shadow-pink-300 ${
+      style={isMaximized ? MAXIMIZED_STYLE : frameProps.style}
+      data-maximized={isMaximized || undefined}
+      data-moved={isMoved || undefined}
+      className={`group/frame relative flex min-h-[200px] min-w-[200px] flex-col rounded-md border border-black bg-white text-black shadow-[5px_5px_0px_0px] shadow-pink-300 ${
         isReturning
           ? 'transition-[translate] duration-200 ease-out motion-reduce:transition-none'
           : ''
@@ -201,8 +244,9 @@ export function WebFrame({
           <HandSVG grabbing className="drag-demo-grab absolute inset-0" />
         </div>
       ) : null}
-      {hint && animate ? (
-        <div className="absolute -right-40 hidden xl:block">
+      {hint && animate && !isMaximized ? (
+        // Notes point at the window in its usual spot, so they hide once it moves.
+        <div className="pointer-events-none absolute -right-40 hidden transition-opacity group-data-moved/frame:opacity-0 xl:block">
           {!isMain || isLoading ? (
             <svg
               className="h-40 w-40 fill-black dark:fill-white"
@@ -229,7 +273,7 @@ export function WebFrame({
       ) : null}
 
       <div
-        className="flex cursor-grab touch-none select-none flex-row flex-nowrap justify-between rounded-t-md border border-b-black bg-gray-200 p-1 active:cursor-grabbing"
+        className="flex cursor-grab touch-none group-data-maximized/frame:cursor-default select-none flex-row flex-nowrap justify-between rounded-t-md border border-b-black bg-gray-200 p-1 active:cursor-grabbing"
         {...titleBarProps}
       >
         <div className="min-w-0 flex-1 overflow-hidden text-clip whitespace-nowrap text-xs">
@@ -239,7 +283,7 @@ export function WebFrame({
           {isLoading ? 'Loading...' : null}{' '}
           ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
         </div>
-        {isMoved ? (
+        {isMoved && !isMaximized ? (
           <button
             tabIndex={-1}
             aria-label="Put window back"
@@ -256,12 +300,31 @@ export function WebFrame({
             </svg>
           </button>
         ) : null}
+        {canMaximize && isMain && !isLoading ? (
+          <button
+            aria-label={isMaximized ? 'Restore window' : 'Maximize window'}
+            title={isMaximized ? 'Restore' : 'Maximize'}
+            className="ml-1 shrink-0 cursor-pointer border border-black"
+            onClick={toggleMaximize}
+          >
+            <svg
+              viewBox="0 0 16 16"
+              focusable="false"
+              className="h-4 w-4 fill-none stroke-black stroke-2"
+            >
+              <path
+                d={isMaximized ? 'M6 5V3h7v7h-2M3 6h7v7H3z' : 'M3 3h10v10H3zM3 5h10'}
+              />
+            </svg>
+          </button>
+        ) : null}
         <button
           tabIndex={-1}
           aria-label="Close"
           className="ml-1 shrink-0 cursor-pointer border border-black"
           onClick={() => {
             if (animate) {
+              setMaximizedFrom(null);
               setIsMain(false);
               setIsRoll(false);
               setIsLoading(false);
@@ -352,5 +415,13 @@ export function WebFrame({
         ) : null}
       </div>
     </div>
+  );
+
+  return (
+    <>
+      {frame}
+      {/* Holds the window's place so the page doesn't jump while it's maximized. */}
+      {isMaximized ? <div style={{ height: maximizedFrom }} /> : null}
+    </>
   );
 }

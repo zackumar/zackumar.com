@@ -5,5 +5,6 @@ export default [
   route('projects', 'routes/projects._index.tsx'),
   route('projects/:slug', 'routes/projects.$slug.tsx'),
   route('resume', 'routes/resume.tsx'),
+  route('sitemap.xml', 'routes/sitemap[.]xml.ts'),
   route('*', 'routes/$.tsx'),
 ] satisfies RouteConfig;

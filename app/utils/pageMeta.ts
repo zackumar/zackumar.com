@@ -1,6 +1,6 @@
 import type { MetaDescriptor } from 'react-router';
 
-const SITE_URL = 'https://www.zackumar.com';
+export const SITE_URL = 'https://www.zackumar.com';
 
 export interface PreviewImage {
   src: string;

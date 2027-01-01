@@ -6,10 +6,11 @@ import EmailSVG from '~/assets/EmailSVG';
 import GithubSVG from '~/assets/GithubSVG';
 import LinkedinSVG from '~/assets/LinkedinSVG';
 import { WebFrame } from '~/components/WebFrame';
-import { RESUME_PATH } from '~/constants/navigation';
-import ExternalSVG from '~/assets/ExternalSVG';
+import { PROJECTS_PATH, RESUME_PATH } from '~/constants/navigation';
 import JobTimeline from '~/components/JobTimeline';
 import HomelabWindow from '~/components/projects/HomelabWindow';
+import ProjectCard from '~/components/projects/ProjectCard';
+import { featuredProjects } from '~/constants/featuredProjects';
 import { jobs } from '~/constants/work';
 
 export default function Index() {
@@ -50,7 +51,7 @@ export default function Index() {
                 <span>Contact Me</span>
               </a>
               <a
-                className="flex flex-row items-center justify-center space-x-2 bg-white fill-black p-3 text-black retro-button"
+                className="flex flex-row items-center justify-center gap-2 bg-white fill-black p-3 text-black retro-button"
                 href={GITHUB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -59,7 +60,7 @@ export default function Index() {
                 <span className="sm:sr-only">GitHub</span>
               </a>
               <a
-                className="flex flex-row items-center justify-center space-x-2 bg-white fill-black p-3 text-black retro-button"
+                className="flex flex-row items-center justify-center gap-2 bg-white fill-black p-3 text-black retro-button"
                 href={LINKEDIN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -222,101 +223,16 @@ export default function Index() {
             </svg>
             <h2 className="pb-4 text-3xl dark:text-white">Projects</h2>
             <div className="grid w-full grid-cols-1 gap-5 md:grid-cols-2">
-              <a className="group" href="/projects/gdscutsa.com">
-                <div className="relative min-h-[450px] w-full space-y-2 overflow-hidden bg-zinc-100 transition duration-200 ease-in-out hover:-translate-y-1 retro-card">
-                  <div className="flex flex-row justify-between p-4">
-                    <div>
-                      <h3 className="text-2xl text-black">gdscutsa.com</h3>
-                      <p className="text-gray-600">
-                        Google Developer Student Clubs UTSA
-                      </p>
-                    </div>
-
-                    <ExternalSVG className="h-6 w-6 fill-slate-800 group-hover:fill-sky-400" />
-                  </div>
-                  <img
-                    alt="gdscutsa.com"
-                    className="absolute left-5 shadow-md md:left-10"
-                    src="/assets/images/gdscutsa.webp"
-                  ></img>
-                </div>
-              </a>
-              <a
-                className="group row-span-2 h-full"
-                href="https://github.com/zackumar/newspaper-snippets-js"
-              >
-                <div className="relative h-full overflow-hidden bg-indigo-600 transition duration-200 ease-in-out hover:-translate-y-1 retro-card">
-                  <div className="flex flex-row justify-between p-4">
-                    <div>
-                      <h3 className="text-2xl text-white">
-                        @newspaper_snippets
-                      </h3>
-                      <p className="text-slate-100">
-                        Instagram bot that posts snippets of newspapers from 100
-                        years ago!
-                      </p>
-                    </div>
-                    <ExternalSVG className="h-[24px] w-[24px] fill-slate-300 group-hover:fill-sky-400" />
-                  </div>
-                  <img
-                    alt="newspaper_snippets"
-                    className="max-h-[800px] w-full object-contain p-5 md:py-8"
-                    src="/assets/images/ns.webp"
-                  ></img>
-                </div>
-              </a>
-              <a
-                className="group"
-                href="https://github.com/zackumar/utsa-cs-bot"
-              >
-                <div className="relative min-h-[450px] w-full space-y-2 overflow-hidden bg-zinc-700 transition duration-200 ease-in-out hover:-translate-y-1 retro-card">
-                  <div className="flex flex-row justify-between p-4">
-                    <div>
-                      <h3 className="text-2xl text-white">UTSA CS Slack Bot</h3>
-                      <p className="text-slate-100">
-                        A bot to make tutoring a little bit easier for UTSA
-                      </p>
-                    </div>
-
-                    <ExternalSVG className="h-6 w-6 fill-slate-100 group-hover:fill-sky-400" />
-                  </div>
-                  <img
-                    alt="slack utsa cs bot"
-                    className="absolute left-5 shadow-md md:left-10"
-                    src="/assets/images/slack.webp"
-                  ></img>
-                </div>
-              </a>
-              <a
-                className="group md:col-span-2"
-                href="https://github.com/zackumar/FilmMuncher"
-              >
-                <div className="relative min-h-[450px] w-full space-y-2 overflow-hidden bg-violet-600 transition duration-200 ease-in-out hover:-translate-y-1 retro-card">
-                  <div className="flex flex-row justify-between p-4">
-                    <div>
-                      <h3 className="text-2xl text-white">
-                        <span>Film Muncher</span>
-                      </h3>
-                      <p className="font-bold text-slate-100">
-                        An automatic 35mm/APS (and possibly 120mm) film holder +
-                        software for DSLR scanning for MacOS/Linux
-                      </p>
-                      <p className="text-sm text-slate-100">
-                        Because why spend hours doing something tedious, when
-                        you can spend weeks building something to do it for you?
-                      </p>
-                    </div>
-
-                    <ExternalSVG className="h-6 w-6 fill-slate-100 group-hover:fill-sky-400" />
-                  </div>
-                  <img
-                    alt="film muncher UI"
-                    className="absolute left-5 shadow-md md:left-0 md:px-10"
-                    src="/assets/images/filmscanner.webp"
-                  ></img>
-                </div>
-              </a>
+              {featuredProjects.map((project) => (
+                <ProjectCard key={project.href} {...project} />
+              ))}
             </div>
+            <Link
+              className="mx-auto mt-10 block w-fit bg-pink-300 px-5 py-2 text-black retro-button dark:[--retro-shadow:#fff]"
+              to={PROJECTS_PATH}
+            >
+              See all projects
+            </Link>
           </section>
           <Footer />
         </div>

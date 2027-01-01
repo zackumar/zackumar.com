@@ -1,0 +1,63 @@
+---
+title: zackumar.com
+summary: I came to update some dependencies and left with draggable windows, a resume I rebuilt three times, and a live feed of how my servers are feeling.
+date: 2026-12
+updated: 2027-01
+role: Solo project
+cover: /assets/images/zack.webp
+tags: [React Router, React 19, Tailwind CSS, Cloudflare Pages]
+links:
+  live: https://www.zackumar.com
+  code: https://github.com/zackumar/zackumar.com
+---
+
+import { WebFrame } from '~/components/WebFrame';
+
+I hadn't touched my site in a while. It was built on Remix 2, which isn't even called Remix anymore. It's React Router now. Pretty much every dependency was a major version behind, and it was running a server to show pages that never change.
+
+So I did the responsible thing and updated everything. Then I spent way too long making fake windows you can drag around :).
+
+## The boring part
+
+I moved from Remix 2 to React Router 8, and brought React, Vite, Tailwind, and ESLint up to date with it. It was mostly deleting things, which is the best kind of upgrade.
+
+The biggest change is that every page is now built ahead of time as plain HTML. No more server! Cloudflare just hands you a file.
+
+(I did end up adding a tiny bit of server back)
+
+## The resume saga
+
+My resume used to be a PDF, shown on the page with `react-pdf`. It worked, but that's a whole PDF viewer to download just to read one page.
+
+So I swapped it for an image of the PDF. Much lighter! Also impossible to read on a phone, and a screen reader couldn't read it at all. Not great for the one page I really want people to read.
+
+Third time's the charm! It's just a regular web page now. It uses the same list of jobs as my home page, so I only have to update my work history in one place. With the PDF button still there if you want to download it.
+
+## The windows
+
+The retro windows have been on here since 2023. But they were just for looks, and it always felt a little wrong that you couldn't move them.
+
+Now you can. Go ahead, drag this one:
+
+<div className="not-prose mx-auto my-10 w-full max-w-sm">
+  <WebFrame title="dragme.txt" className="w-full" canMaximize>
+    <div className="p-6">
+      I'm a window! Grab my title bar and move me around. Just please don't
+      press the X.
+    </div>
+  </WebFrame>
+</div>
+
+They can also be maximized, and there's a button to put them back when you lose one. The part that took the most care was making them work without a mouse. You can open, close, and maximize them with just a keyboard, and a screen reader will tell you what's going on.
+
+Even the 404 page is a window now. I won't tell you what happens if you close one and click the wrong link 🫣.
+
+## Okay, a little bit of server
+
+I also have [a mini lab](/projects/minilab) at home, and I wanted to show it off. So there's a window on my home page with the live status of my four servers, including their moods.
+
+A small container at home asks Prometheus for four numbers every few minutes and sends them to Cloudflare, and the site reads them from there. The site never connects to my house, and if my rack goes down, the site stays up. It'll just tell you that `Denial` says nothing is wrong.
+
+## Was it worth it?
+
+There's less to load, it's easier to update, and you can throw my face across the screen. So yes.

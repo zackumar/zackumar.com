@@ -1,48 +1,38 @@
-# Welcome to Remix + Vite!
+# zackumar.com
 
-📖 See the [Remix docs](https://remix.run/docs) and the [Remix Vite docs](https://remix.run/docs/en/main/future/vite) for details on supported features.
-
-## Typegen
-
-Generate types for your Cloudflare bindings in `wrangler.toml`:
-
-```sh
-npm run typegen
-```
-
-You will need to rerun typegen whenever you make changes to `wrangler.toml`.
+My personal site. Built with [React Router](https://reactrouter.com) (framework mode) and [Tailwind CSS](https://tailwindcss.com), pre-rendered to static HTML and hosted on Cloudflare Pages.
 
 ## Development
 
-Run the Vite dev server:
+Requires Node 22.22 or newer (see `.node-version`).
 
 ```sh
+npm install
 npm run dev
 ```
 
-To run Wrangler:
+Other scripts:
+
+- `npm run build`: pre-render every page into `build/client`
+- `npm start`: serve the production build locally with Wrangler
+- `npm run typecheck`: generate route types and run TypeScript
+- `npm run lint`: run ESLint
+
+## Project layout
+
+- `app/routes.ts`: the list of pages
+- `app/routes/`: one file per page
+- `app/constants/`: site content, like work history (`work.ts`), resume sections (`resume.ts`) and links
+- `app/tailwind.css`: Tailwind setup and the `text-rainbow` gradient utility
+- `public/`: static files served as-is, including `files/resume.pdf` and `_redirects`
+
+## Deploying
+
+Cloudflare Pages builds the site from GitHub with `npm run build` and serves `build/client`. There's no server code; every page is static HTML.
+
+To deploy from your machine instead:
 
 ```sh
 npm run build
-npm run start
-```
-
-## Deployment
-
-> [!WARNING]  
-> Cloudflare does _not_ use `wrangler.toml` to configure deployment bindings.
-> You **MUST** [configure deployment bindings manually in the Cloudflare dashboard][bindings].
-
-First, build your app for production:
-
-```sh
-npm run build
-```
-
-Then, deploy your app to Cloudflare Pages:
-
-```sh
 npm run deploy
 ```
-
-[bindings]: https://developers.cloudflare.com/pages/functions/bindings/

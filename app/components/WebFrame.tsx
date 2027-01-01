@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react';
 
-//test commen
-
 interface WebFrameProps {
   title: string;
   children?: React.ReactNode;
@@ -20,16 +18,14 @@ export function WebFrame({
   scrollY = false,
   ...props
 }: WebFrameProps) {
-  const [isMain, setMain] = useState(true);
-  const [isRoll, setRoll] = useState(false);
-  const [isLoading, setLoading] = useState(false);
+  const [isMain, setIsMain] = useState(true);
+  const [isRoll, setIsRoll] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
-    if (isLoading) {
-      setTimeout(() => {
-        setLoading(false);
-      }, 2500);
-    }
+    if (!isLoading) return;
+    const timeout = setTimeout(() => setIsLoading(false), 2500);
+    return () => clearTimeout(timeout);
   }, [isLoading]);
 
   return (
@@ -77,9 +73,9 @@ export function WebFrame({
           className="ml-1 border border-black"
           onClick={() => {
             if (animate) {
-              setMain(false);
-              setRoll(false);
-              setLoading(false);
+              setIsMain(false);
+              setIsRoll(false);
+              setIsLoading(false);
             }
           }}
         >
@@ -112,9 +108,9 @@ export function WebFrame({
               <p>Sorry sorry. I had to.</p>
               <button
                 onClick={() => {
-                  setMain(true);
-                  setRoll(false);
-                  setLoading(true);
+                  setIsMain(true);
+                  setIsRoll(false);
+                  setIsLoading(true);
                 }}
               >
                 <u>Let&apos;s go back</u>
@@ -133,8 +129,8 @@ export function WebFrame({
             <p>Why did close?</p>
             <button
               onClick={() => {
-                setMain(true);
-                setLoading(true);
+                setIsMain(true);
+                setIsLoading(true);
               }}
             >
               <u>Click here</u>
@@ -142,9 +138,9 @@ export function WebFrame({
             to go back or{' '}
             <button
               onClick={() => {
-                setMain(false);
-                setRoll(true);
-                setLoading(true);
+                setIsMain(false);
+                setIsRoll(true);
+                setIsLoading(true);
               }}
             >
               <u>visit here instead</u>

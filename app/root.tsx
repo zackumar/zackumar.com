@@ -45,7 +45,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Meta />
         <Links />
       </head>
-      <body className="h-full bg-white font-sans dark:bg-zinc-900">
+      <body className="h-full overflow-x-clip bg-white font-sans dark:bg-zinc-900">
         {children}
         <ScrollRestoration />
         <Scripts />

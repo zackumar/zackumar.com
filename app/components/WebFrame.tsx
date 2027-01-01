@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { type PointerEvent, useEffect, useRef, useState } from 'react';
 
 interface WebFrameProps {
   title: string;
@@ -7,6 +7,86 @@ interface WebFrameProps {
   animate?: boolean;
   hint?: boolean;
   scrollY?: boolean;
+}
+
+// How much of the title bar always stays on the page, so a window can't be lost.
+const MIN_VISIBLE = 80;
+
+const clamp = (value: number, min: number, max: number) =>
+  Math.min(Math.max(value, min), max);
+
+// Lets a window be dragged by its title bar. The window is only shifted
+// visually, so the rest of the page keeps its layout.
+function useDrag() {
+  const frameRef = useRef<HTMLDivElement>(null);
+  const startRef = useRef({ x: 0, y: 0, minX: 0, maxX: 0, minY: 0, maxY: 0 });
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [isReturning, setIsReturning] = useState(false);
+  const isMoved = offset.x !== 0 || offset.y !== 0;
+
+  const putBack = () => {
+    setIsReturning(true);
+    setOffset({ x: 0, y: 0 });
+  };
+
+  // A narrower page could leave a moved window out of reach, so put it back.
+  // Height changes are ignored: phones fire those while scrolling.
+  useEffect(() => {
+    if (!isMoved) return;
+    const width = document.documentElement.clientWidth;
+    const onResize = () => {
+      if (document.documentElement.clientWidth !== width) putBack();
+    };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [isMoved]);
+
+  const titleBarProps = {
+    onPointerDown(event: PointerEvent<HTMLDivElement>) {
+      const frame = frameRef.current;
+      const page = frame?.closest('main');
+      if (!frame || !page || event.button !== 0) return;
+      if ((event.target as Element).closest('button')) return;
+
+      const rect = frame.getBoundingClientRect();
+      const bar = event.currentTarget.getBoundingClientRect();
+      const pageRect = page.getBoundingClientRect();
+      startRef.current = {
+        x: event.pageX - offset.x,
+        y: event.pageY - offset.y,
+        minX: offset.x + MIN_VISIBLE - rect.right,
+        maxX:
+          offset.x +
+          document.documentElement.clientWidth -
+          MIN_VISIBLE -
+          rect.left,
+        minY: offset.y + pageRect.top - rect.top,
+        maxY: offset.y + pageRect.bottom - bar.bottom,
+      };
+      setIsReturning(false);
+      event.currentTarget.setPointerCapture(event.pointerId);
+    },
+    onPointerMove(event: PointerEvent<HTMLDivElement>) {
+      if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
+      const { x, y, minX, maxX, minY, maxY } = startRef.current;
+      setOffset({
+        x: clamp(event.pageX - x, minX, maxX),
+        y: clamp(event.pageY - y, minY, maxY),
+      });
+    },
+  };
+
+  const frameProps = {
+    ref: frameRef,
+    // Stay above the page until the glide back has finished.
+    style:
+      isMoved || isReturning
+        ? { translate: `${offset.x}px ${offset.y}px`, zIndex: 10 }
+        : undefined,
+    onTransitionEnd: () => setIsReturning(false),
+  };
+
+  return { frameProps, titleBarProps, isMoved, isReturning, putBack };
 }
 
 export function WebFrame({
@@ -21,6 +101,8 @@ export function WebFrame({
   const [isMain, setIsMain] = useState(true);
   const [isRoll, setIsRoll] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const { frameProps, titleBarProps, isMoved, isReturning, putBack } =
+    useDrag();
 
   useEffect(() => {
     if (!isLoading) return;
@@ -30,7 +112,12 @@ export function WebFrame({
 
   return (
     <div
-      className={`relative flex min-h-[200px] min-w-[200px] flex-col rounded-md border border-black bg-white text-black shadow-[5px_5px_0px_0px] shadow-pink-300 ${className}`}
+      {...frameProps}
+      className={`relative flex min-h-[200px] min-w-[200px] flex-col rounded-md border border-black bg-white text-black shadow-[5px_5px_0px_0px] shadow-pink-300 ${
+        isReturning
+          ? 'transition-[translate] duration-200 ease-out motion-reduce:transition-none'
+          : ''
+      } ${className}`}
       {...props}
     >
       {hint && animate ? (
@@ -60,18 +147,38 @@ export function WebFrame({
         </div>
       ) : null}
 
-      <div className="flex flex-row flex-nowrap justify-between rounded-t-md border border-b-black bg-gray-200 p-1">
-        <div className="overflow-hidden text-clip whitespace-nowrap text-xs">
+      <div
+        className="flex cursor-grab touch-none select-none flex-row flex-nowrap justify-between rounded-t-md border border-b-black bg-gray-200 p-1 active:cursor-grabbing"
+        {...titleBarProps}
+      >
+        <div className="min-w-0 flex-1 overflow-hidden text-clip whitespace-nowrap text-xs">
           ▒ {isMain && !isLoading ? title : null}
           {isRoll && !isLoading ? 'RICK ROLLLLLL!!!!!!!' : null}
           {!isMain && !isRoll ? 'untitled' : null}
           {isLoading ? 'Loading...' : null}{' '}
           ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
         </div>
+        {isMoved ? (
+          <button
+            tabIndex={-1}
+            aria-label="Put window back"
+            title="Put back"
+            className="ml-1 shrink-0 cursor-pointer border border-black"
+            onClick={putBack}
+          >
+            <svg
+              viewBox="0 0 16 16"
+              focusable="false"
+              className="h-4 w-4 fill-none stroke-black stroke-2"
+            >
+              <path d="M6.5 3 3 6.5 6.5 10M3.5 6.5H10a3 3 0 0 1 0 6H7" />
+            </svg>
+          </button>
+        ) : null}
         <button
           tabIndex={-1}
           aria-label="Close"
-          className="ml-1 border border-black"
+          className="ml-1 shrink-0 cursor-pointer border border-black"
           onClick={() => {
             if (animate) {
               setIsMain(false);

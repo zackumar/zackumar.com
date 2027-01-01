@@ -66,7 +66,7 @@ export default function Index() {
               </a>
             </div>
           </div>
-          <div className="-order-1 col-span-1 h-[300px] w-full shadow-md sm:h-[450px] md:order-0">
+          <div className="-order-1 col-span-1 h-[300px] w-full sm:h-[450px] md:order-0">
             <WebFrame title="portrait.png" className="h-full">
               <img
                 src="/assets/images/zack.webp"

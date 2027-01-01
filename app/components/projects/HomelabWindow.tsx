@@ -6,6 +6,7 @@ import { type HomelabStatus, parseReadings } from '~/utils/homelabStatus';
 // A real reading from January 1, 2027, shown by the dev server.
 const SAVED_STATUS: HomelabStatus = {
   denialUptimeDays: 2.6,
+  denialCpuPercent: 5,
   angerTempC: 45,
   bargainingMemoryPercent: 87.8,
   monteroStoragePercent: 53,
@@ -81,6 +82,7 @@ interface Server {
 }
 
 function getServers(status: HomelabStatus | null): Server[] {
+  const cpu = status?.denialCpuPercent ?? null;
   const temp = status?.angerTempC ?? null;
   const memory = status?.bargainingMemoryPercent ?? null;
   const storage = status?.monteroStoragePercent ?? null;
@@ -88,10 +90,11 @@ function getServers(status: HomelabStatus | null): Server[] {
     {
       name: 'Denial',
       job: 'Caddy, infrastructure',
-      value: status?.denialUptimeDays ?? null,
+      value: cpu ?? status?.denialUptimeDays ?? null,
       face: ':-)',
       mood: 'Everything is fine.',
-      reading: 'ONLINE',
+      reading: cpu === null ? 'ONLINE' : `${Math.round(cpu)}% CPU`,
+      hasBar: cpu !== null,
       offlineFace: ':-)',
       offlineMood: 'Nothing is wrong. Stop asking.',
     },

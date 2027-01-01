@@ -33,7 +33,7 @@ async function loadStatus(signal: AbortSignal): Promise<Connection> {
   }
   const minutesAgo = Math.max(
     0,
-    Math.floor((Date.now() - data.updatedAt) / 60000)
+    Math.floor((Date.now() - data.updatedAt) / 60000),
   );
   return {
     state: 'loaded',
@@ -184,7 +184,7 @@ export default function HomelabWindow({
     subheading = 'Please do not pick up the phone.';
   } else if (isOnline) {
     heading = '* Welcome to my Homelab *';
-    subheading = '4 servers. 1 3D printed rack. 0 regrets.';
+    subheading = 'The Five Stages of Grief Cluster';
   }
 
   let footer = 'Last seen: unknown.';
@@ -202,9 +202,7 @@ export default function HomelabWindow({
           <h3 className="mt-2 mb-1 text-center text-3xl font-bold text-[#000080]">
             {heading}
           </h3>
-          <p className="text-center">
-            {subheading}
-          </p>
+          <p className="text-center">{subheading}</p>
           <hr className={RULE} />
           <table className="w-full border-separate border-spacing-0.5 border-2 border-[#eee] text-left [border-style:outset]">
             <thead className="hidden bg-[#000080] text-white sm:table-header-group">
@@ -218,7 +216,9 @@ export default function HomelabWindow({
                 <th className={CELL}>Status</th>
               </tr>
             </thead>
-            <tbody className={isOnline || isLoading ? 'bg-white' : 'bg-[#dddddd]'}>
+            <tbody
+              className={isOnline || isLoading ? 'bg-white' : 'bg-[#dddddd]'}
+            >
               {getServers(status).map((server) => {
                 const hasSignal = isOnline && server.value !== null;
                 const face = hasSignal ? server.face : server.offlineFace;
@@ -226,7 +226,9 @@ export default function HomelabWindow({
                 const reading = (
                   <span
                     className={`font-[Courier,monospace] text-sm font-bold whitespace-nowrap ${
-                      hasSignal || isLoading ? 'text-[#006400]' : 'text-[#a00000]'
+                      hasSignal || isLoading
+                        ? 'text-[#006400]'
+                        : 'text-[#a00000]'
                     }`}
                   >
                     {hasSignal && server.hasBar ? (

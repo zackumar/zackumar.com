@@ -18,7 +18,7 @@ export default function Index() {
       <Header />
       <div className="space-y-5">
         <section className="grid w-full grid-cols-1 gap-y-5 md:grid-cols-3 md:gap-5">
-          <div className="relative col-span-2 flex h-full w-full flex-col rounded-lg bg-linear-to-br from-cyan-200 via-yellow-100 to-white p-12 shadow-md">
+          <div className="relative col-span-2 flex h-full w-full flex-col bg-linear-to-br from-cyan-200 via-yellow-100 to-white p-12 retro-card">
             <svg
               className="absolute -left-44 top-32 hidden h-40 w-40 fill-black dark:fill-white lg:block"
               viewBox="0 0 187 165"
@@ -38,16 +38,16 @@ export default function Index() {
             </p>
             <div className="mt-auto grid grid-cols-2 gap-2 sm:flex sm:flex-row sm:items-center sm:gap-0 sm:space-x-4">
               <a
-                className="col-span-2 flex transform flex-row items-center justify-center space-x-1 rounded-full bg-zinc-900 px-5 py-3 text-white shadow-sm duration-100 ease-in-out hover:-translate-y-0.5 hover:scale-105"
+                className="col-span-2 flex flex-row items-center justify-center space-x-1 bg-pink-300 px-5 py-3 text-black retro-button"
                 href={`mailto:${CONTACT_EMAIL}`}
               >
-                <span className="fill-white">
+                <span className="fill-black">
                   <EmailSVG className="h-auto w-5" />
                 </span>
                 <span>Contact Me</span>
               </a>
               <a
-                className="flex transform flex-row items-center justify-center space-x-2 rounded-full bg-white fill-black p-3 shadow-sm duration-100 ease-in-out hover:-translate-y-0.5 hover:scale-105 hover:fill-sky-400"
+                className="flex flex-row items-center justify-center space-x-2 bg-white fill-black p-3 text-black retro-button"
                 href={GITHUB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -56,7 +56,7 @@ export default function Index() {
                 <span className="sm:sr-only">GitHub</span>
               </a>
               <a
-                className="flex transform flex-row items-center justify-center space-x-2 rounded-full bg-white fill-black p-3 shadow-sm duration-100 ease-in-out hover:-translate-y-0.5 hover:scale-105 hover:fill-sky-400"
+                className="flex flex-row items-center justify-center space-x-2 bg-white fill-black p-3 text-black retro-button"
                 href={LINKEDIN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -79,18 +79,14 @@ export default function Index() {
         <div className="space-y-5">
           <section
             id="aboutme"
-            className="relative grid w-full grid-cols-1 gap-5 md:grid-cols-4"
+            className="relative pt-8"
           >
-            <div className="col-span-1 hidden w-full rounded-lg bg-zinc-100 p-10 text-black shadow-md dark:bg-zinc-700 dark:text-white md:block">
-              <h2 className="text-3xl">About Me</h2>
-            </div>
-            <WebFrame title="aboutme.txt" className="col-span-3 w-full">
+            <h2 className="pb-8 text-3xl dark:text-white">About Me</h2>
+            <WebFrame title="aboutme.txt" className="w-full">
               <div className="h-full bg-zinc-50 p-10 text-black dark:bg-zinc-800 dark:text-white">
-                <h2 className="mb-8 text-4xl md:hidden">About Me</h2>
                 <div className="space-y-5">
                   <p>
-                    I&apos;m a current software engineer and recent grad from
-                    UTSA. I have a serious passion for software engineering and
+                    I&apos;m a software engineer and UTSA grad. I have a serious passion for software engineering and
                     any project that requires it. I&apos;m currently interested in
                     full-stack development, but I&apos;m always open to learning
                     new things.
@@ -113,7 +109,7 @@ export default function Index() {
                     .
                   </p>
                   <Link
-                    className="block w-fit rounded-full bg-black px-5 py-2 text-white shadow-sm transition duration-100 ease-in-out hover:-translate-y-0.5 hover:scale-105 dark:bg-white dark:text-black"
+                    className="block w-fit bg-pink-300 px-5 py-2 text-black retro-button dark:[--retro-shadow:#fff]"
                     to={RESUME_PATH}
                   >
                     Resume
@@ -208,7 +204,7 @@ export default function Index() {
             <h2 className="pb-4 text-3xl dark:text-white">Projects</h2>
             <div className="grid w-full grid-cols-1 gap-5 md:grid-cols-2">
               <a className="group" href="/projects/gdscutsa.com">
-                <div className="relative min-h-[450px] w-full space-y-2 overflow-hidden rounded-lg bg-zinc-100 shadow-md transition duration-200 ease-in-out hover:-translate-y-1 hover:scale-[1.01]">
+                <div className="relative min-h-[450px] w-full space-y-2 overflow-hidden bg-zinc-100 transition duration-200 ease-in-out hover:-translate-y-1 retro-card">
                   <div className="flex flex-row justify-between p-4">
                     <div>
                       <h2 className="text-2xl text-black">gdscutsa.com</h2>
@@ -230,7 +226,7 @@ export default function Index() {
                 className="group row-span-2 h-full"
                 href="https://github.com/zackumar/newspaper-snippets-js"
               >
-                <div className="relative h-full overflow-hidden rounded-lg bg-indigo-600 shadow-md transition duration-200 ease-in-out hover:-translate-y-1 hover:scale-[1.01]">
+                <div className="relative h-full overflow-hidden bg-indigo-600 transition duration-200 ease-in-out hover:-translate-y-1 retro-card">
                   <div className="flex flex-row justify-between p-4">
                     <div>
                       <h2 className="text-2xl text-white">
@@ -254,7 +250,7 @@ export default function Index() {
                 className="group"
                 href="https://github.com/zackumar/utsa-cs-bot"
               >
-                <div className="relative min-h-[450px] w-full space-y-2 overflow-hidden rounded-lg bg-zinc-700 shadow-md transition duration-200 ease-in-out hover:-translate-y-1 hover:scale-[1.01]">
+                <div className="relative min-h-[450px] w-full space-y-2 overflow-hidden bg-zinc-700 transition duration-200 ease-in-out hover:-translate-y-1 retro-card">
                   <div className="flex flex-row justify-between p-4">
                     <div>
                       <h2 className="text-2xl text-white">UTSA CS Slack Bot</h2>
@@ -276,7 +272,7 @@ export default function Index() {
                 className="group md:col-span-2"
                 href="https://github.com/zackumar/FilmMuncher"
               >
-                <div className="relative min-h-[450px] w-full space-y-2 overflow-hidden rounded-lg bg-violet-500 shadow-md transition duration-200 ease-in-out hover:-translate-y-1 hover:scale-[1.01]">
+                <div className="relative min-h-[450px] w-full space-y-2 overflow-hidden bg-violet-500 transition duration-200 ease-in-out hover:-translate-y-1 retro-card">
                   <div className="flex flex-row justify-between p-4">
                     <div>
                       <h2 className="text-2xl text-white">

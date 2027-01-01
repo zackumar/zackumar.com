@@ -182,7 +182,7 @@ export default function Resume() {
             </svg>
             <div className="relative mx-auto max-w-fit">
               <a
-                className="relative col-span-2 block w-fit transform flex-row items-center justify-center space-x-1 rounded-full bg-pink-300 px-5 py-3 text-black shadow-sm duration-100 ease-in-out hover:-translate-y-0.5 hover:scale-105"
+                className="relative col-span-2 block w-fit flex-row items-center justify-center space-x-1 bg-pink-300 px-5 py-3 text-black retro-button dark:[--retro-shadow:#fff]"
                 href={RESUME_PDF_PATH}
                 target="_blank"
                 rel="noopener noreferrer"

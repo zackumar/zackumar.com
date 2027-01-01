@@ -44,6 +44,34 @@
   color: transparent;
 }
 
+/* Same outline and hard shadow as the windows (see WebFrame). */
+@utility retro-card {
+  border: 1px solid #000;
+  border-radius: var(--radius-md);
+  box-shadow: 5px 5px 0 0 var(--color-pink-300);
+}
+
+/* Presses into its shadow when clicked. Set `--retro-shadow` to change the
+   shadow color on dark surfaces. */
+@utility retro-button {
+  border: 1px solid #000;
+  border-radius: var(--radius-md);
+  box-shadow: 3px 3px 0 0 var(--retro-shadow, #000);
+  transition:
+    translate 100ms,
+    box-shadow 100ms;
+
+  &:hover {
+    translate: -1px -1px;
+    box-shadow: 4px 4px 0 0 var(--retro-shadow, #000);
+  }
+
+  &:active {
+    translate: 3px 3px;
+    box-shadow: 0 0 0 0 var(--retro-shadow, #000);
+  }
+}
+
 /* Drag demo: a hand reaches the title bar, grabs it, pulls the window aside and
    puts it back. Uses `transform` because real dragging uses `translate`. */
 .drag-demo {

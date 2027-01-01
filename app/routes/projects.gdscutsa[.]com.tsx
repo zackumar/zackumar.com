@@ -27,7 +27,7 @@ export default function Projects() {
             new members can figure out who we are and what we stand for. We also
             needed a member portal to find out about our upcoming events and
             sign up for them. Wanting to also sharpen my skills in web design,
-            that lead me to creating this website from scratch.
+            that led me to creating this website from scratch.
           </p>
         </section>
         <section className="group/window relative mx-auto max-w-2xl space-y-4">

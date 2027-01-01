@@ -9,6 +9,7 @@ import { WebFrame } from '~/components/WebFrame';
 import { RESUME_PATH } from '~/constants/navigation';
 import ExternalSVG from '~/assets/ExternalSVG';
 import JobTimeline from '~/components/JobTimeline';
+import HomelabWindow from '~/components/projects/HomelabWindow';
 import { jobs } from '~/constants/work';
 
 export default function Index() {
@@ -34,9 +35,9 @@ export default function Index() {
             </h1>
             <p className="my-8 text-gray-700">
               I work on payments at USAA, on a platform that handles millions of
-              transfers a month. Off the clock, I tinker with my homelab: three
-              tiny servers named Denial, Anger, and Bargaining, in a rack I 3D
-              printed.
+              transfers a month. Off the clock, I tinker with my homelab: four
+              tiny servers named Denial, Anger, Bargaining, and Montero
+              (it&apos;s the NAS), in a rack I 3D printed.
             </p>
             <div className="mt-auto grid grid-cols-2 gap-2 sm:flex sm:flex-row sm:items-center sm:gap-0 sm:space-x-4">
               <a
@@ -203,6 +204,10 @@ export default function Index() {
                 </div>
               </a>
             </div> */}
+          </section>
+          <section id="homelab" className="relative pt-8">
+            <h2 className="pb-8 text-3xl dark:text-white">Homelab</h2>
+            <HomelabWindow className="" />
           </section>
           <section id="projects" className="relative pt-8">
             <svg

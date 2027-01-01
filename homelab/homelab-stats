@@ -1,0 +1,42 @@
+#!/bin/sh
+# Reads four numbers from Prometheus and sends them to the site.
+# `homelab-stats --print` shows them without sending anything.
+# Settings come from /etc/homelab-stats.env (see homelab-stats.env.example).
+set -eu
+
+# Prints the first value a query returns, or null.
+query() {
+  curl -fsSG --max-time 10 "$PROMETHEUS_URL/api/v1/query" \
+    --data-urlencode "query=$1" |
+    jq '(.data.result[0].value[1] // null) | if . then tonumber else null end'
+}
+
+uptime=$(query 'max(pve_uptime_seconds{id="node/denial"}) / 86400')
+temp=$(query 'max(node_thermal_zone_temp{instance=~"anger.*", type="x86_pkg_temp"})')
+memory=$(query '100 * max(pve_memory_usage_bytes{id="node/bargaining"}) / max(pve_memory_size_bytes{id="node/bargaining"})')
+# The NAS share's size minus its usage is the free space left on the whole pool.
+free=$(query "max(pve_disk_size_bytes{id=\"$NAS_STORAGE_ID\"} - pve_disk_usage_bytes{id=\"$NAS_STORAGE_ID\"}) > 0")
+
+readings=$(jq -n \
+  --argjson uptime "$uptime" \
+  --argjson temp "$temp" \
+  --argjson memory "$memory" \
+  --argjson free "$free" \
+  --argjson total "$NAS_POOL_BYTES" '
+  def tenth: if . == null then null else . * 10 | round / 10 end;
+  {
+    denialUptimeDays: ($uptime | tenth),
+    angerTempC: ($temp | tenth),
+    bargainingMemoryPercent: ($memory | tenth),
+    monteroStoragePercent: (if $free == null then null else 100 * (1 - $free / $total) end | tenth)
+  }')
+
+if [ "${1:-}" = --print ]; then
+  echo "$readings"
+  exit
+fi
+
+# The token goes through stdin so it never shows up in the process list.
+printf 'Authorization: Bearer %s\n' "$HOMELAB_TOKEN" |
+  curl -fsS --max-time 15 -H @- -H 'Content-Type: application/json' \
+    -d "$readings" "$SITE_URL/api/homelab"

@@ -1,0 +1,10 @@
+[Unit]
+Description=Send homelab stats to zackumar.com
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+EnvironmentFile=/etc/homelab-stats.env
+ExecStart=/usr/local/bin/homelab-stats

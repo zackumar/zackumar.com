@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@plugin '@tailwindcss/typography';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -106,4 +107,11 @@
   0% { opacity: 0; }
   24% { opacity: 1; }
   82%, 100% { opacity: 0; }
+}
+
+/* Code blocks carry both themes' colors, set at build time. */
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
 }

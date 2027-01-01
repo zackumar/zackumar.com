@@ -24,11 +24,16 @@ Other scripts:
 - `app/routes/`: one file per page
 - `app/constants/`: site content, like work history (`work.ts`), resume sections (`resume.ts`) and links
 - `app/tailwind.css`: Tailwind setup and the `text-rainbow` gradient utility
-- `public/`: static files served as-is, including `files/resume.pdf` and `_redirects`
+- `app/content/projects/`: project write-ups, one MDX file each (see the README there)
+- `functions/api/homelab.ts`: Cloudflare function that stores and serves the homelab numbers
+- `homelab/`: script and systemd timer that send those numbers from the homelab
+- `public/`: static files served as-is, including `files/resume.pdf`
 
 ## Deploying
 
-Cloudflare Pages builds the site from GitHub with `npm run build` and serves `build/client`. There's no server code; every page is static HTML.
+Cloudflare Pages builds the site from GitHub with `npm run build` and serves `build/client`. Every page is static HTML; the only server code is `functions/`.
+
+The homelab window needs a KV namespace bound as `HOMELAB` and a secret named `HOMELAB_TOKEN` in the Pages project settings. Without them it shows as offline.
 
 To deploy from your machine instead:
 

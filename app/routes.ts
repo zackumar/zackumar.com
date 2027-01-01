@@ -2,7 +2,8 @@ import { type RouteConfig, index, route } from '@react-router/dev/routes';
 
 export default [
   index('routes/_index.tsx'),
-  route('projects/gdscutsa.com', 'routes/projects.gdscutsa[.]com.tsx'),
+  route('projects', 'routes/projects._index.tsx'),
+  route('projects/:slug', 'routes/projects.$slug.tsx'),
   route('resume', 'routes/resume.tsx'),
   route('*', 'routes/$.tsx'),
 ] satisfies RouteConfig;

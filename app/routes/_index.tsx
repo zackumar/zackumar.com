@@ -67,7 +67,7 @@ export default function Index() {
             </div>
           </div>
           <div className="-order-1 col-span-1 h-[300px] w-full sm:h-[450px] md:order-0">
-            <WebFrame title="portrait.png" className="h-full">
+            <WebFrame title="portrait.png" className="h-full" dragDemo>
               <img
                 src="/assets/images/zack.webp"
                 alt="Zack Umar"
@@ -84,41 +84,43 @@ export default function Index() {
             <div className="col-span-1 hidden w-full rounded-lg bg-zinc-100 p-10 text-black shadow-md dark:bg-zinc-700 dark:text-white md:block">
               <h2 className="text-3xl">About Me</h2>
             </div>
-            <div className="col-span-3 w-full rounded-lg bg-zinc-50 p-10 text-black shadow-md dark:bg-zinc-800 dark:text-white">
-              <h2 className="mb-8 text-4xl md:hidden">About Me</h2>
-              <div className="space-y-5">
-                <p>
-                  I&apos;m a current software engineer and recent grad from
-                  UTSA. I have a serious passion for software engineering and
-                  any project that requires it. I&apos;m currently interested in
-                  full-stack development, but I&apos;m always open to learning
-                  new things.
-                </p>
-                <p>
-                  Well-organized, problem solver, with high attention to detail.
-                  Fan of tennis, outdoor activities, 3D printing, amateur film
-                  photography, and sometimes (sometimes) reading. Oh. And music.
-                  Currently in love with{' '}
-                  <a
-                    href="https://open.spotify.com/artist/6zpptMjiapn5PB0Y5k3xWN"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-zinc-900 hover:text-sky-400 dark:text-zinc-200 dark:hover:text-sky-400"
+            <WebFrame title="aboutme.txt" className="col-span-3 w-full">
+              <div className="h-full bg-zinc-50 p-10 text-black dark:bg-zinc-800 dark:text-white">
+                <h2 className="mb-8 text-4xl md:hidden">About Me</h2>
+                <div className="space-y-5">
+                  <p>
+                    I&apos;m a current software engineer and recent grad from
+                    UTSA. I have a serious passion for software engineering and
+                    any project that requires it. I&apos;m currently interested in
+                    full-stack development, but I&apos;m always open to learning
+                    new things.
+                  </p>
+                  <p>
+                    Well-organized, problem solver, with high attention to detail.
+                    Fan of tennis, outdoor activities, 3D printing, amateur film
+                    photography, and sometimes (sometimes) reading. Oh. And music.
+                    Currently in love with{' '}
+                    <a
+                      href="https://open.spotify.com/artist/6zpptMjiapn5PB0Y5k3xWN"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-zinc-900 hover:text-sky-400 dark:text-zinc-200 dark:hover:text-sky-400"
+                    >
+                      <u>
+                        <i>Durry</i>
+                      </u>
+                    </a>
+                    .
+                  </p>
+                  <Link
+                    className="block w-fit rounded-full bg-black px-5 py-2 text-white shadow-sm transition duration-100 ease-in-out hover:-translate-y-0.5 hover:scale-105 dark:bg-white dark:text-black"
+                    to={RESUME_PATH}
                   >
-                    <u>
-                      <i>Durry</i>
-                    </u>
-                  </a>
-                  .
-                </p>
-                <Link
-                  className="block w-fit rounded-full bg-black px-5 py-2 text-white shadow-sm transition duration-100 ease-in-out hover:-translate-y-0.5 hover:scale-105 dark:bg-white dark:text-black"
-                  to={RESUME_PATH}
-                >
-                  Resume
-                </Link>
+                    Resume
+                  </Link>
+                </div>
               </div>
-            </div>
+            </WebFrame>
             <svg
               className="absolute -bottom-32 right-10 hidden h-40 w-40 fill-black dark:fill-white lg:block"
               viewBox="0 0 165 58"

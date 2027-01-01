@@ -43,3 +43,45 @@
   background-clip: text;
   color: transparent;
 }
+
+/* Drag demo: a hand reaches the title bar, grabs it, pulls the window aside and
+   puts it back. Uses `transform` because real dragging uses `translate`. */
+.drag-demo {
+  animation: drag-demo-window 3s ease-in-out;
+}
+
+.drag-demo-hand {
+  animation: drag-demo-hand 3s ease-in-out both;
+}
+
+.drag-demo-open {
+  animation: drag-demo-open 3s step-end;
+}
+
+.drag-demo-grab {
+  animation: drag-demo-grab 3s step-end;
+}
+
+@keyframes drag-demo-window {
+  0%, 28% { transform: none; }
+  50%, 57% { transform: translate(-40px, 16px); }
+  78%, 100% { transform: none; }
+}
+
+@keyframes drag-demo-hand {
+  0% { opacity: 0; transform: translate(40px, 70px); }
+  20%, 86% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translate(20px, 35px); }
+}
+
+@keyframes drag-demo-open {
+  0% { opacity: 1; }
+  24% { opacity: 0; }
+  82%, 100% { opacity: 1; }
+}
+
+@keyframes drag-demo-grab {
+  0% { opacity: 0; }
+  24% { opacity: 1; }
+  82%, 100% { opacity: 0; }
+}

@@ -4,4 +4,5 @@ export default [
   index('routes/_index.tsx'),
   route('projects/gdscutsa.com', 'routes/projects.gdscutsa[.]com.tsx'),
   route('resume', 'routes/resume.tsx'),
+  route('*', 'routes/$.tsx'),
 ] satisfies RouteConfig;

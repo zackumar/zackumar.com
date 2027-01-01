@@ -1,4 +1,11 @@
-import { type PointerEvent, useEffect, useRef, useState } from 'react';
+import {
+  type AnimationEvent,
+  type PointerEvent,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
+import HandSVG from '~/assets/HandSVG';
 
 interface WebFrameProps {
   title: string;
@@ -7,21 +14,46 @@ interface WebFrameProps {
   animate?: boolean;
   hint?: boolean;
   scrollY?: boolean;
+  dragDemo?: boolean; // show a hand dragging this window, once per visit
 }
 
 // How much of the title bar always stays on the page, so a window can't be lost.
 const MIN_VISIBLE = 80;
 
+// The window grabbed last sits on top of any others that have been moved.
+let topZIndex = 10;
+
 const clamp = (value: number, min: number, max: number) =>
   Math.min(Math.max(value, min), max);
 
+// The demo plays once per visit, and never after a window has been grabbed.
+const DEMO_KEY = 'window-drag-demo-done';
+
+function isDemoDone() {
+  try {
+    return sessionStorage.getItem(DEMO_KEY) !== null;
+  } catch {
+    return true; // storage is blocked
+  }
+}
+
+function markDemoDone() {
+  try {
+    sessionStorage.setItem(DEMO_KEY, '1');
+  } catch {
+    // storage is blocked
+  }
+}
+
 // Lets a window be dragged by its title bar. The window is only shifted
 // visually, so the rest of the page keeps its layout.
-function useDrag() {
+function useDrag(dragDemo: boolean) {
   const frameRef = useRef<HTMLDivElement>(null);
   const startRef = useRef({ x: 0, y: 0, minX: 0, maxX: 0, minY: 0, maxY: 0 });
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [isReturning, setIsReturning] = useState(false);
+  const [isDemoing, setIsDemoing] = useState(false);
+  const [zIndex, setZIndex] = useState(topZIndex);
   const isMoved = offset.x !== 0 || offset.y !== 0;
 
   const putBack = () => {
@@ -41,28 +73,51 @@ function useDrag() {
     return () => window.removeEventListener('resize', onResize);
   }, [isMoved]);
 
+  useEffect(() => {
+    if (!dragDemo || isDemoDone()) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const timeout = setTimeout(() => {
+      const top = frameRef.current?.getBoundingClientRect().top ?? -1;
+      const isOnScreen = top >= 0 && top < window.innerHeight;
+      if (isDemoDone() || document.hidden || !isOnScreen) return;
+      markDemoDone();
+      setIsDemoing(true);
+    }, 1000);
+    return () => clearTimeout(timeout);
+  }, [dragDemo]);
+
   const titleBarProps = {
     onPointerDown(event: PointerEvent<HTMLDivElement>) {
       const frame = frameRef.current;
       const page = frame?.closest('main');
       if (!frame || !page || event.button !== 0) return;
+      markDemoDone();
+      setIsDemoing(false);
       if ((event.target as Element).closest('button')) return;
+
+      // Grabbed mid-demo: carry on from wherever the demo had moved it to.
+      const demo = new DOMMatrix(getComputedStyle(frame).transform);
+      const from = { x: offset.x + demo.e, y: offset.y + demo.f };
+      setOffset(from);
 
       const rect = frame.getBoundingClientRect();
       const bar = event.currentTarget.getBoundingClientRect();
       const pageRect = page.getBoundingClientRect();
       startRef.current = {
-        x: event.pageX - offset.x,
-        y: event.pageY - offset.y,
-        minX: offset.x + MIN_VISIBLE - rect.right,
+        x: event.pageX - from.x,
+        y: event.pageY - from.y,
+        minX: from.x + MIN_VISIBLE - rect.right,
         maxX:
-          offset.x +
+          from.x +
           document.documentElement.clientWidth -
           MIN_VISIBLE -
           rect.left,
-        minY: offset.y + pageRect.top - rect.top,
-        maxY: offset.y + pageRect.bottom - bar.bottom,
+        minY: from.y + pageRect.top - rect.top,
+        maxY: from.y + pageRect.bottom - bar.bottom,
       };
+      topZIndex += 1;
+      setZIndex(topZIndex);
       setIsReturning(false);
       event.currentTarget.setPointerCapture(event.pointerId);
     },
@@ -81,12 +136,22 @@ function useDrag() {
     // Stay above the page until the glide back has finished.
     style:
       isMoved || isReturning
-        ? { translate: `${offset.x}px ${offset.y}px`, zIndex: 10 }
+        ? { translate: `${offset.x}px ${offset.y}px`, zIndex }
         : undefined,
     onTransitionEnd: () => setIsReturning(false),
+    onAnimationEnd: (event: AnimationEvent<HTMLDivElement>) => {
+      if (event.target === event.currentTarget) setIsDemoing(false);
+    },
   };
 
-  return { frameProps, titleBarProps, isMoved, isReturning, putBack };
+  return {
+    frameProps,
+    titleBarProps,
+    isMoved,
+    isReturning,
+    isDemoing,
+    putBack,
+  };
 }
 
 export function WebFrame({
@@ -96,13 +161,20 @@ export function WebFrame({
   animate = true,
   hint = false,
   scrollY = false,
+  dragDemo = false,
   ...props
 }: WebFrameProps) {
   const [isMain, setIsMain] = useState(true);
   const [isRoll, setIsRoll] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const { frameProps, titleBarProps, isMoved, isReturning, putBack } =
-    useDrag();
+  const {
+    frameProps,
+    titleBarProps,
+    isMoved,
+    isReturning,
+    isDemoing,
+    putBack,
+  } = useDrag(dragDemo);
 
   useEffect(() => {
     if (!isLoading) return;
@@ -117,9 +189,18 @@ export function WebFrame({
         isReturning
           ? 'transition-[translate] duration-200 ease-out motion-reduce:transition-none'
           : ''
-      } ${className}`}
+      } ${isDemoing ? 'drag-demo' : ''} ${className}`}
       {...props}
     >
+      {isDemoing ? (
+        <div
+          aria-hidden="true"
+          className="drag-demo-hand pointer-events-none absolute left-[55%] top-1 z-10 h-8 w-8"
+        >
+          <HandSVG className="drag-demo-open absolute inset-0" />
+          <HandSVG grabbing className="drag-demo-grab absolute inset-0" />
+        </div>
+      ) : null}
       {hint && animate ? (
         <div className="absolute -right-40 hidden xl:block">
           {!isMain || isLoading ? (

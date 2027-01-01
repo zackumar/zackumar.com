@@ -1,3 +1,4 @@
+import type { ComponentProps } from 'react';
 import { Link, type MetaFunction, useParams } from 'react-router';
 import ExternalSVG from '~/assets/ExternalSVG';
 import GithubSVG from '~/assets/GithubSVG';
@@ -16,6 +17,17 @@ export const meta: MetaFunction = (args) => {
     path: `${project.href}/`,
   });
 };
+
+function ContentLink({ href = '', children, ...props }: ComponentProps<'a'>) {
+  const external = /^https?:/.test(href)
+    ? { target: '_blank', rel: 'noopener noreferrer' }
+    : {};
+  return (
+    <a {...props} href={href} {...external}>
+      {children}
+    </a>
+  );
+}
 
 export default function ProjectWriteUp() {
   const { slug } = useParams();
@@ -46,6 +58,9 @@ export default function ProjectWriteUp() {
               </span>
             )}
             {formatProjectDate(project.date)}
+            {project.updated && (
+              <> · Updated {formatProjectDate(project.updated)}</>
+            )}
             {project.role && <> · {project.role}</>}
           </p>
           {project.links && (
@@ -77,7 +92,7 @@ export default function ProjectWriteUp() {
         </header>
 
         <div className="prose prose-zinc max-w-none dark:prose-invert prose-headings:font-medium prose-a:text-sky-700 dark:prose-a:text-sky-400 prose-pre:border prose-pre:border-gray-200 dark:prose-pre:border-zinc-700 prose-code:before:content-none prose-code:after:content-none">
-          <project.Content />
+          <project.Content components={{ a: ContentLink }} />
         </div>
       </article>
       <Footer className="mx-auto max-w-2xl space-y-4" />

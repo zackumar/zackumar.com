@@ -207,7 +207,7 @@ export default function Index() {
           </section>
           <section id="homelab" className="relative pt-8">
             <h2 className="pb-8 text-3xl dark:text-white">Homelab</h2>
-            <HomelabWindow className="" />
+            <HomelabWindow className="" linkToPost />
           </section>
           <section id="projects" className="relative pt-8">
             <svg

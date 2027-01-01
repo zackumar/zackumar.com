@@ -24,7 +24,7 @@ Other scripts:
 - `app/routes/`: one file per page
 - `app/constants/`: site content, like work history (`work.ts`), resume sections (`resume.ts`) and links
 - `app/tailwind.css`: Tailwind setup and the `text-rainbow` gradient utility
-- `app/content/projects/`: project write-ups, one MDX file each (see the README there)
+- `app/content/projects/`: project write-ups, one MDX file each
 - `functions/api/homelab.ts`: Cloudflare function that stores and serves the homelab numbers
 - `homelab/`: script and systemd timer that send those numbers from the homelab
 - `public/`: static files served as-is, including `files/resume.pdf`

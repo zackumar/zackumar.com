@@ -1,0 +1,137 @@
+---
+title: It's time for a mini lab
+summary: After years of running a bulky, power-hungry server, I decided to downsize to a mini home lab. Here's how I built a compact, quiet, and efficient setup using Lenovo ThinkCentre M920Q Tiny nodes in a 10-inch server rack.
+date: 2025-12
+updated: 2026-06
+role: Personal project
+tags: [Home lab, TrueNAS, ZFS, 3D printing]
+---
+
+import HomelabWindow from '~/components/projects/HomelabWindow';
+import PhotoWindow from '~/components/projects/PhotoWindow';
+
+I'm tired of servers. Or at least, I'm tired of my 2013-era Supermicro server. It's loud, power hungry, and bulky.
+
+So it's time for a mini home lab! [See how it's doing now.](#update)
+
+<PhotoWindow
+  title="minirack.jpg"
+  src="/assets/images/minilab/rack-2025.webp"
+  alt="The finished mini rack: a Raspberry Pi labeled NUT-PI, two patch panels, three Lenovo ThinkCentre M920Q Tiny nodes and four drive bays, with a UPS beside it"
+  width={1200}
+  height={1600}
+/>
+
+I got into home labs a couple years ago, and at the peak of it, I bought a Supermicro SYS-2027GR-TR2 with dual Xeon E5-2620 v2 CPUs and 256 GB of ECC RAM. It is a beast, running Proxmox and my suite of VMs, Jellyfin, Minecraft servers, and assorted projects. But it drew 150 watts at idle with fans I could hear through the walls. Not to mention the 2U case took a lot of space in my already cramped home. But I got it from Facebook Marketplace for $60, which, to be honest, is a steal. It was a good run, buddy 🫡
+
+So I decided to downsize. I wanted something small, quiet, and power efficient, yet powerful enough to run my VMs and projects. That led me down the rabbit hole of the 10-inch server rack. [Jeff Geerling](https://www.youtube.com/@JeffGeerling) has some great videos on them and [r/minilab](https://www.reddit.com/r/minilab/) has a great community talking about it.
+
+After some research, I settled on the main components:
+
+| Component  | Specs                                                                                                                                                                                                                          |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Rack       | [Mini Rack 10" server rack for NavePoint or Gator Rackworks rails](https://www.printables.com/model/1210194-mini-rack-10-server-rack-for-navepoint-or-gator-ra) by [StreelyDan](https://www.printables.com/@StreelyDan_268332) |
+| Compute    | 3x Lenovo ThinkCentre M920Q Tiny (i5-8500T, 16GB RAM, 256GB NVMe SSD)                                                                                                                                                          |
+| Networking | Ubiquiti UniFi Switch 24 (Full 19-inch version, not really mini, but I had two on hand and wanted to get some use out of it)                                                                                                     |
+| Storage    | 2x 12TB Seagate Enterprise Capacity 3.5 HDD that I had lying around                                                                                                                                                            |
+
+## The Server Rack
+
+Oh the 10-inch rack. So cute, so loveable. What's not to like?
+
+DeskPi makes a [10-inch server rack case](https://deskpi.com/collections/deskpi-rack-mate) that is super compact and sleek. But it's also relatively expensive. So I went with a 3D printed design.
+
+There are some great choices too. The main contenders are:
+
+- [Mod10](https://www.printables.com/model/1225275-modular-10-server-rack-mod10)
+- [LabRax](https://makerworld.com/en/models/1294480-lab-rax-10-server-rack-5u)
+- [Galaxy](https://www.printables.com/model/1173672-10-mini-rack-all-3d-printable)
+
+The LabRax looks like a community favorite, but I went with the [Mini Rack by StreelyDan](https://www.printables.com/model/1210194-mini-rack-10-server-rack-for-navepoint-or-gator-ra), largely because I already had some 12U NavePoint rails that I could use for it. It's strong, expandable, and easy to modify (something I needed to do to fit the USW 24. There's a picture in the Networking section).
+
+It's a quality rack, easy to print, and not too complicated. I printed my parts on a Bambu Lab P1S using Overture Matte PLA. I don't really recommend using Matte PLA for it, since it is generally weaker than normal PLA, but I had a spool lying around. The parts came out great regardless. But if you print it yourself, I recommend PETG or ABS for better strength and durability.
+
+I printed the rack with 15% infill and 3 perimeters, which made it strong enough to hold my gear without any issues. There weren't really any instructions on assembly, but it was pretty straightforward. Just follow the pictures on the model page.
+
+I ended up modifying the design a bit, adding a place to fit a standard 19-inch 1U switch sideways on the side of the rack. Basically made this a 10-inch/19-inch combo.
+
+## Oh Lenovo
+
+The Lenovo ThinkCentre M920Q Tiny is a great little machine. It packs a punch with its 8th gen Intel i5-8500T CPU, which has 6 cores and 6 threads, and a base clock of 2.1 GHz (up to 3.5 GHz with Turbo Boost). It's also power efficient, with a TDP of just 35 watts. The main reason I went with this model is its PCIe slot, which would allow me to add an upgraded NIC or even a GPU down the line if I wanted to. The M920Q also supports a decent amount of RAM, up to 64GB, and it has an M.2 slot for fast NVMe SSDs or PCIe accessories.
+
+They were a little expensive at about $130 each, but I figured it was worth it for the sound and cost savings. And it would allow me to learn more about clustering.
+
+I used a nice [3D printed rack mount from Printables](https://www.printables.com/model/1040412-lenovo-thinkcentre-tiny-10-rack-mount-now-with-opt) by [Tim](https://www.printables.com/@timmi).
+
+I named the nodes after the five stages of grief:
+
+- Denial
+- Anger
+- Bargaining
+- Depression
+- Acceptance
+
+I currently only have three nodes so I went with: `Denial`, `Anger`, and `Bargaining`.
+
+I'm generally the type of person to use functional names for apps and servers, but this really spoke to me when it came to homelabbing.
+
+Still waiting for `Acceptance` to join the cluster... 😮‍💨
+
+## Data hoarding? No problem
+
+Bargaining is serving double duty as a NAS. I installed TrueNAS Scale on it, and set up a ZFS pool with the two 12TB Seagate Enterprise Capacity drives in RAID1. This gives me 12TB of usable storage, with redundancy in case one drive fails. But more importantly, it gives me a chance to learn more about ZFS and TrueNAS Scale.
+
+I printed off [two drive holders](https://www.printables.com/model/1290788-10-inch-rack-1u-2-x-35-inch-hdd-hot-swap) by [Natilus Forge](https://www.printables.com/@OloDeepdelver) that use some Dell drive caddies I had lying around. It allows hot swapping the drives if needed, although I don't plan on doing that often.
+
+I used an [ASM1166 M.2 PCIe to SATA expansion card](https://www.aliexpress.us/item/3256806996034875.html) plugged into the M.2 slot on the M920Q to provide SATA connectivity for the drives. This gives me 6 bays total if I want to expand in the future and is definitely enough storage for my needs. Maybe in the future I'll add some SSDs for caching or completely separate the NAS from the nodes and use a dedicated NAS box. But for now, this works great.
+
+The SATA card takes the slot the NVMe drive would normally use, so Bargaining boots from a 128GB SATA SSD instead. The two hard drives get their power from a chained SATA power cable that runs to its own DC power brick.
+
+The [ThinkNAS](https://makerworld.com/en/models/1399535-thinknas-4x-hdd-nas-enclosure-for-lenovo-m920q) on MakerWorld is a great 3D printed case for the M920Q that provides 2-8 hot swap bays, that uses the same controller if you want to just print off a NAS.
+
+## Networking
+
+<div className="sm:grid sm:grid-cols-2 sm:gap-x-8">
+  <PhotoWindow
+    title="switch-mount.jpg"
+    src="/assets/images/minilab/switch-mount.webp"
+    alt="19-inch network switch mounted sideways on the side of the empty rack"
+    width={1200}
+    height={1600}
+  />
+  <PhotoWindow
+    title="patch-panels.jpg"
+    src="/assets/images/minilab/patch-panels.webp"
+    alt="Close-up of the two patch panels, with short cables joining them above the three nodes"
+    width={1200}
+    height={1600}
+  />
+</div>
+
+The networking on this isn't too exciting. Just an existing Ubiquiti USW 24 switch I had lying around. It draws a bit more power than a small switch, but it gets the job done. I mounted it sideways on the side of the rack using some custom side rails I modified in Fusion 360 from the original Mini Rack design. It allows me to add 1U of space for a 19-inch rack mount switch that I wire up to a patch panel. There are two patch panels, one connected to the nodes, and one connected to the switch. That way I can easily manage the connections from the front, but keep the switch and nodes in the back.
+
+## That's all folks!
+
+And that's really it! A small, quiet, and power efficient home lab that can run my VMs and projects, with enough storage to hold me over with some extra rack space left for expansion. I'm excited to tinker with it and push it to its limits. Next steps are setting up Proxmox VE on the nodes, configuring networking, and migrating my existing VMs over. Stay tuned for more updates on my mini lab journey!
+
+<h2 id="update">Update: June 2026</h2>
+
+The lab has grown since I wrote this, and everyone has their own job now. `Montero` is the new one: another M920Q that is now a dedicated TrueNAS box, with the two 12TB drives in a mirror. It also took the 128GB boot SSD from `Bargaining`.
+
+<HomelabWindow />
+
+Yes, `Montero` breaks the five stages of grief. But it's a NAS. Lil NAS X. I had to.
+
+<PhotoWindow
+  title="minirack-final-v2.jpg"
+  src="/assets/images/minilab/rack-2027.webp"
+  alt="The rack with all four nodes: a Raspberry Pi labeled NUT-PI, two patch panels, four Lenovo ThinkCentre Tiny nodes and four drive bays, with a UPS beside it"
+  width={1136}
+  height={1600}
+/>
+
+The move to the new nodes went fine. My old server had one VM running most of my services in Docker. This time I rebuilt a lot of it from scratch, using what I learned from the big server, and split the services out instead of piling them all into one place.
+
+`Anger` and `Bargaining` also got bumped up to 32GB of RAM. With the NAS gone, `Bargaining` has its NVMe drive back, plus a 1TB SATA SSD. Downloads land on that SSD first, then move over to the NAS.
+
+My UPS reads about 72 watts for everything plugged into it. That's four nodes for less than half of what the old Supermicro drew at idle.

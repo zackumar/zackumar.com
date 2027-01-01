@@ -7,6 +7,7 @@ export interface ProjectFrontmatter {
   summary: string;
   /** When the project was built: YYYY-MM-DD, YYYY-MM, or just YYYY. */
   date: string;
+  updated?: string;
   /** e.g. "Solo project" or "Designer/Developer" */
   role?: string;
   tags?: string[];

@@ -3,6 +3,7 @@ import { jobs } from '~/constants/work';
 export interface ResumeEntry {
   title: string;
   organization: string;
+  team?: string;
   location?: string;
   start: Date;
   end?: Date; // omitted = current
@@ -10,17 +11,15 @@ export interface ResumeEntry {
 }
 
 // Work history comes from the same data as the home page timeline, so the two
-// can't drift apart. Each sentence of a job description becomes a bullet.
+// can't drift apart.
 const workEntries: ResumeEntry[] = jobs.map((job) => ({
   title: job.position,
   organization: job.company,
+  team: job.team,
   location: job.location,
   start: job.startDate,
   end: job.isCurrent ? undefined : job.endDate,
-  highlights: job.description
-    .split(/(?<=\.)\s+/)
-    .map((sentence) => sentence.trim().replace(/\.$/, ''))
-    .filter(Boolean),
+  highlights: job.highlights,
 }));
 
 // Roles that are on the resume but not on the home page timeline.
@@ -32,19 +31,8 @@ const otherEntries: ResumeEntry[] = [
     start: new Date('2021-08-01'),
     end: new Date('2023-12-01'),
     highlights: [
-      'Assisted 200+ students in grading assignments, exams, and projects on Operating Systems concepts',
-      'Ensured grading consistency among teaching assistants and maintained accurate student records',
-    ],
-  },
-  {
-    title: 'Computer Science Tutor',
-    organization: 'University of Texas at San Antonio',
-    location: 'San Antonio, TX',
-    start: new Date('2021-08-01'),
-    end: new Date('2023-12-01'),
-    highlights: [
-      'Tutored Data Structures, Applications Programming, Operating Systems, and Systems Programming',
-      'Developed a Slack bot in Python for the UTSA CS Department to help manage and verify ~2,500 students',
+      'Built a Python Slack bot to help the UTSA CS Department manage and verify ~2,500 tutoring students',
+      'Assisted 200+ Operating Systems students and tutored Data Structures and Systems Programming',
     ],
   },
 ];
@@ -64,13 +52,12 @@ export const education = [
 
 export const extracurriculars: ResumeEntry[] = [
   {
-    title: 'Founding Officer',
+    title: 'Co-founder',
     organization: 'Google Developer Student Clubs',
     start: new Date('2022-08-01'),
     end: new Date('2023-12-01'),
     highlights: [
-      'Facilitated web development and ran technical workshops',
-      'Built gdscutsa.com with React',
+      'Co-founded the campus chapter, ran technical workshops, and built its website in React',
     ],
   },
 ];
@@ -78,10 +65,14 @@ export const extracurriculars: ResumeEntry[] = [
 export const skills = [
   {
     label: 'Languages',
-    items: ['Java', 'TypeScript', 'JavaScript', 'HTML/CSS', 'Python', 'C', 'C#', 'Dart', 'SQL'],
+    items: ['Java', 'TypeScript', 'JavaScript', 'Python', 'C', 'C#', 'Dart', 'SQL', 'HTML/CSS'],
   },
   {
     label: 'Technologies',
-    items: ['Windows', 'macOS', 'Linux', 'Jira', 'Git', 'Docker', 'React', 'NodeJS', 'Spring', 'Oracle DB'],
+    items: ['Spring Boot', 'Spring Batch', 'Kafka', 'Oracle', 'Cassandra', 'React', 'Node.js', 'GraphQL', 'REST APIs'],
+  },
+  {
+    label: 'DevOps & Testing',
+    items: ['OpenShift (Kubernetes)', 'Docker', 'GitLab CI', 'Git', 'Linux', 'Datadog', 'Grafana', 'JUnit', 'Spock'],
   },
 ];

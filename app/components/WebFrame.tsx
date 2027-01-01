@@ -34,7 +34,7 @@ export function WebFrame({
       {...props}
     >
       {hint && animate ? (
-        <div className="absolute -right-40 hidden lg:block">
+        <div className="absolute -right-40 hidden xl:block">
           {!isMain || isLoading ? (
             <svg
               className="h-40 w-40 fill-black dark:fill-white"
@@ -61,15 +61,16 @@ export function WebFrame({
       ) : null}
 
       <div className="flex flex-row flex-nowrap justify-between rounded-t-md border border-b-black bg-gray-200 p-1">
-        <h1 className="overflow-hidden text-clip whitespace-nowrap text-xs">
+        <div className="overflow-hidden text-clip whitespace-nowrap text-xs">
           ▒ {isMain && !isLoading ? title : null}
           {isRoll && !isLoading ? 'RICK ROLLLLLL!!!!!!!' : null}
           {!isMain && !isRoll ? 'untitled' : null}
           {isLoading ? 'Loading...' : null}{' '}
           ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
-        </h1>
+        </div>
         <button
           tabIndex={-1}
+          aria-label="Close"
           className="ml-1 border border-black"
           onClick={() => {
             if (animate) {
@@ -100,6 +101,7 @@ export function WebFrame({
               className="aspect-video"
               src="/assets/videos/roll.webm"
               autoPlay
+              playsInline
               controls
             >
               <track kind="captions"></track>
@@ -123,10 +125,10 @@ export function WebFrame({
           <div className="h-full p-4">
             <img
               className="h-20 w-20"
-              src="https://media.tenor.com/RVvnVPK-6dcAAAAC/reload-cat.gif"
+              src="/assets/images/reload-cat.webp"
               alt="reload cat gif"
             ></img>
-            <p>Why did close?</p>
+            <p>Why did you close it?</p>
             <button
               onClick={() => {
                 setIsMain(true);

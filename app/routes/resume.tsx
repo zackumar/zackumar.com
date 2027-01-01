@@ -66,8 +66,10 @@ function Entry({ entry }: { entry: ResumeEntry }) {
           {formatRange(entry.start, entry.end)}
         </p>
       </div>
-      {entry.location && (
-        <p className="text-sm text-gray-500">{entry.location}</p>
+      {(entry.team || entry.location) && (
+        <p className="text-sm text-gray-500">
+          {[entry.team, entry.location].filter(Boolean).join(' | ')}
+        </p>
       )}
       <ul className="mt-2 list-disc space-y-1 pl-5 marker:text-pink-300">
         {entry.highlights.map((highlight) => (
@@ -151,7 +153,7 @@ export default function Resume() {
                 <dl className="space-y-3">
                   {skills.map(({ label, items }) => (
                     <div key={label} className="sm:flex sm:gap-4">
-                      <dt className="w-32 shrink-0 font-bold">{label}</dt>
+                      <dt className="w-36 shrink-0 font-bold">{label}</dt>
                       <dd className="mt-1 flex flex-wrap gap-2 sm:mt-0">
                         {items.map((item) => (
                           <span

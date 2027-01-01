@@ -36,7 +36,7 @@ const themeScript = `
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
     // The theme script may remove `dark` from <html> before React hydrates.
-    <html lang="en" className="dark h-full scroll-smooth" suppressHydrationWarning>
+    <html lang="en" className="dark h-full motion-safe:scroll-smooth" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />

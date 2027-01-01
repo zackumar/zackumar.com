@@ -169,6 +169,8 @@ const MAXIMIZED_STYLE: CSSProperties = {
   zIndex: 1000,
 };
 
+const FOCUSABLE = 'a[href], button, video, [tabindex="0"]';
+
 export function WebFrame({
   title,
   children,
@@ -195,20 +197,51 @@ export function WebFrame({
     putBack,
   } = useDrag(dragDemo, maximizedFrom !== null);
   const isMaximized = maximizedFrom !== null;
+  const maximizeRef = useRef<HTMLButtonElement>(null);
+  const { ref: frameRef } = frameProps;
+
+  let label = 'untitled';
+  if (isLoading) label = 'Loading...';
+  else if (isMain) label = title;
+  else if (isRoll) label = 'RICK ROLLLLLL!!!!!!!';
+
+  let status = '';
+  if (isLoading) status = 'Loading';
+  else if (!isMain && !isRoll) status = 'Window closed';
+
+  // For buttons that disappear when pressed, so keyboard focus isn't lost.
+  const focusFrame = () => frameRef.current?.focus({ preventScroll: true });
 
   const toggleMaximize = () => {
     endDemo();
+    // Safari doesn't focus a button when it's clicked.
+    maximizeRef.current?.focus({ preventScroll: true });
     setMaximizedFrom(
       isMaximized ? null : (frameProps.ref.current?.offsetHeight ?? 0)
     );
   };
 
-  // While maximized, Escape restores the window and the page behind stays put.
+  // While maximized, Escape restores the window, Tab stays inside it, and the
+  // page behind stays put.
   useEffect(() => {
     if (!isMaximized) return;
     const root = document.documentElement;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMaximizedFrom(null);
+      if (event.key === 'Escape') {
+        setMaximizedFrom(null);
+        maximizeRef.current?.focus({ preventScroll: true });
+      }
+      const frame = frameRef.current;
+      if (event.key !== 'Tab' || !frame) return;
+      const items = [...frame.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
+        (item) => item.tabIndex >= 0
+      );
+      const edge = event.shiftKey ? items[0] : items.at(-1);
+      const active = document.activeElement;
+      const isInside = active !== frame && frame.contains(active);
+      if (isInside && active !== edge) return;
+      event.preventDefault();
+      (event.shiftKey ? items.at(-1) : items[0])?.focus();
     };
     root.style.overflow = 'hidden';
     window.addEventListener('keydown', onKeyDown);
@@ -216,7 +249,7 @@ export function WebFrame({
       root.style.overflow = '';
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [isMaximized]);
+  }, [isMaximized, frameRef]);
 
   useEffect(() => {
     if (!isLoading) return;
@@ -228,6 +261,10 @@ export function WebFrame({
     <div
       {...frameProps}
       style={isMaximized ? MAXIMIZED_STYLE : frameProps.style}
+      role={isMaximized ? 'dialog' : 'group'}
+      aria-modal={isMaximized || undefined}
+      aria-label={label}
+      tabIndex={-1}
       data-maximized={isMaximized || undefined}
       data-moved={isMoved || undefined}
       className={`group/frame relative flex min-h-[200px] min-w-[200px] flex-col rounded-md border border-black bg-white text-black shadow-[5px_5px_0px_0px] shadow-pink-300 ${
@@ -253,6 +290,8 @@ export function WebFrame({
             <svg
               className="h-40 w-40 fill-black dark:fill-white"
               viewBox="0 0 126 162"
+              role="img"
+              aria-label="You pressed"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
             >
@@ -265,6 +304,8 @@ export function WebFrame({
             <svg
               className="h-40 w-40 fill-black dark:fill-white"
               viewBox="0 0 119 161"
+              role="img"
+              aria-label="Don't press"
               xmlns="http://www.w3.org/2000/svg"
             >
               <path d="M73.3597 109.432C73.1212 110.51 72.0535 111.191 70.975 110.953C69.8965 110.714 69.2156 109.647 69.4541 108.568L73.3597 109.432ZM1.18748 18.5852C0.311976 17.9118 0.14819 16.6561 0.821658 15.7806L11.7965 1.51334C12.4699 0.637835 13.7256 0.474049 14.6011 1.14752C15.4766 1.82098 15.6404 3.07668 14.9669 3.95219L5.21158 16.6342L17.8936 26.3895C18.7691 27.063 18.9329 28.3187 18.2594 29.1942C17.5859 30.0697 16.3302 30.2335 15.4547 29.56L1.18748 18.5852ZM69.4541 108.568C78.5532 67.4245 68.9811 44.3012 54.0264 31.8363C38.8969 19.2257 17.6913 17.0233 2.66558 18.9832L2.14823 15.0168C17.7892 12.9767 40.2836 15.1742 56.5874 28.7637C73.066 42.4988 82.6607 67.3755 73.3597 109.432L69.4541 108.568Z" />
@@ -278,20 +319,22 @@ export function WebFrame({
         className="flex cursor-grab touch-none group-data-maximized/frame:cursor-default select-none flex-row flex-nowrap justify-between rounded-t-md border border-b-black bg-gray-200 p-1 active:cursor-grabbing"
         {...titleBarProps}
       >
-        <div className="min-w-0 flex-1 overflow-hidden text-clip whitespace-nowrap text-xs">
-          ▒ {isMain && !isLoading ? title : null}
-          {isRoll && !isLoading ? 'RICK ROLLLLLL!!!!!!!' : null}
-          {!isMain && !isRoll ? 'untitled' : null}
-          {isLoading ? 'Loading...' : null}{' '}
+        <div
+          aria-hidden="true"
+          className="min-w-0 flex-1 overflow-hidden text-clip whitespace-nowrap text-xs"
+        >
+          ▒ {label}{' '}
           ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
         </div>
         {isMoved && !isMaximized ? (
           <button
-            tabIndex={-1}
             aria-label="Put window back"
             title="Put back"
             className="ml-1 shrink-0 cursor-pointer border border-black"
-            onClick={putBack}
+            onClick={() => {
+              putBack();
+              focusFrame();
+            }}
           >
             <svg
               viewBox="0 0 16 16"
@@ -304,6 +347,7 @@ export function WebFrame({
         ) : null}
         {canMaximize && isMain && !isLoading ? (
           <button
+            ref={maximizeRef}
             aria-label={isMaximized ? 'Restore window' : 'Maximize window'}
             title={isMaximized ? 'Restore' : 'Maximize'}
             className="ml-1 shrink-0 cursor-pointer border border-black"
@@ -321,8 +365,10 @@ export function WebFrame({
           </button>
         ) : null}
         <button
-          tabIndex={-1}
-          aria-label="Close"
+          // Only for looks when the window can't be closed.
+          tabIndex={animate ? undefined : -1}
+          aria-hidden={!animate || undefined}
+          aria-label="Close window"
           className="ml-1 shrink-0 cursor-pointer border border-black"
           onClick={() => {
             if (animate) {
@@ -342,7 +388,14 @@ export function WebFrame({
           </svg>
         </button>
       </div>
+      <p role="status" className="sr-only">
+        {status}
+      </p>
       <div
+        // Focusable so it can be scrolled with the arrow keys.
+        {...(scrollY
+          ? { role: 'region', 'aria-label': `${title} contents`, tabIndex: 0 }
+          : {})}
         className={`h-full ${
           scrollY ? 'overflow-y-auto' : 'overflow-hidden'
         } rounded-b-md`}
@@ -363,6 +416,7 @@ export function WebFrame({
               <p>Sorry sorry. I had to.</p>
               <button
                 onClick={() => {
+                  focusFrame();
                   setIsMain(true);
                   setIsRoll(false);
                   setIsLoading(true);
@@ -384,6 +438,7 @@ export function WebFrame({
             <p>Why did you close it?</p>
             <button
               onClick={() => {
+                focusFrame();
                 setIsMain(true);
                 setIsLoading(true);
               }}
@@ -393,6 +448,7 @@ export function WebFrame({
             to go back or{' '}
             <button
               onClick={() => {
+                focusFrame();
                 setIsMain(false);
                 setIsRoll(true);
                 setIsLoading(true);

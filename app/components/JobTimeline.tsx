@@ -1,10 +1,11 @@
 export interface Job {
   company: string;
   position: string;
+  team?: string;
   location: string;
   startDate: Date;
   endDate?: Date;
-  description: string;
+  highlights: string[];
   positionType: string;
   isCurrent?: boolean;
 }
@@ -34,7 +35,7 @@ export default function JobTimeline({ jobs }: { jobs: Job[] }) {
         .sort((a, b) => b.startDate.getTime() - a.startDate.getTime())
         .map((job) => (
           <Job
-            key={`${job.company}${job.position}${job.description}`}
+            key={`${job.company}${job.position}${job.startDate.toISOString()}`}
             job={job}
           />
         ))}
@@ -62,9 +63,13 @@ export function Job({ job }: { job: Job }) {
           {job.position} @ {job.company.replace(/-/g, '\u2011')}
         </h3>
         <p className="text-sm text-gray-500 dark:text-gray-200">
-          {job.location} | {job.positionType}
+          {[job.team, job.location, job.positionType].filter(Boolean).join(' | ')}
         </p>
-        <p className="dark:text-white mt-4">{job.description}</p>
+        <ul className="dark:text-white mt-4 list-disc space-y-1 pl-5 marker:text-pink-300">
+          {job.highlights.map((highlight) => (
+            <li key={highlight}>{highlight}</li>
+          ))}
+        </ul>
       </div>
     </div>
   );

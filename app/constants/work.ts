@@ -1,34 +1,51 @@
 import { Job } from '~/components/JobTimeline';
 
+// Only the month and year of each date are displayed.
 export const jobs: Job[] = [
   {
     position: 'Software Engineer',
     company: 'USAA',
+    team: 'Payments (Funds Transfer)',
     location: 'San Antonio, TX',
     startDate: new Date('2024-01-16'),
     isCurrent: true,
-    description:
-      'Supported APIs in Java, Spring Boot, and Spring Batch to handle a high volume of daily transfers within a fast paced and high-stakes banking environment while collaborated closely with front-end developers to optimize the member experience. Migrated solutions to leverage Kafka, transitioning from synchronous to asynchronous workflows to accelerate processing speed for the high volume of transfers',
+    highlights: [
+      'Migrated transfer creation and validation APIs from JBoss to Spring Boot, cutting response times by about 80%',
+      'Rewrote core transfer services to remove legacy dependencies, validated with performance and end-to-end tests',
+      'Built full-stack React and Spring Boot features for a platform handling millions of transfers a month, including joint account transaction history and a new representative transfer workflow',
+      'Moved synchronous workflows to Kafka and helped build batch jobs that handle returned ACH transfers',
+      'Owned the production release of failed and returned transfer details and joint account holder transfers, coordinating with the mobile team',
+      'Integrated the first GraphQL API in the team’s current transfer services, reducing outbound service calls',
+      'Implemented risk controls that reject transfers from restricted accounts and help prevent concurrent transfers',
+    ],
     positionType: 'Full-Time',
   },
   {
-    position: 'Software Engineer Intern',
+    position: 'Software Engineering Intern',
     company: 'USAA',
+    team: 'Payment Fraud Detection',
     location: 'San Antonio, TX',
-    startDate: new Date('2023-05-22'),
-    endDate: new Date('2023-07-14'),
-    description:
-      'Developed API integration with a third-party wire screening vendor, enhancing transaction screening for 150,000+ monthly wire transactions. Designed and tested API endpoints with Java Spring Boot, reducing fraudulent activities. Utilized SQL Oracle DBs and NoSQL Cassandra DBs for data management.',
+    startDate: new Date('2023-06-15'),
+    endDate: new Date('2023-08-15'),
+    highlights: [
+      'Developed API integrations with a third-party vendor to screen monthly wire transactions',
+      'Designed and tested Java Spring Boot API endpoints to help reduce fraud',
+    ],
     positionType: 'Internship',
   },
   {
-    position: 'Software Engineer Intern',
+    position: 'Software Engineering Intern',
     company: 'H-E-B',
+    team: 'Web Platform',
     location: 'San Antonio, TX',
     startDate: new Date('2022-05-25'),
     endDate: new Date('2022-08-05'),
-    description:
-      'Maintained H-E-B’s in-house server-side rendering service on NodeJS and React, and supported feature teams on heb.com with 15M+ monthly views. ',
+    highlights: [
+      'Built the store locator page for heb.com in React, TypeScript, and GraphQL',
+      'Migrated site-wide React components and GraphQL calls from JavaScript to TypeScript',
+      'Helped cut page load time by replacing a large animation library with a lightweight custom animation',
+      'Maintained the in-house Node.js server-side rendering service for heb.com (10M+ monthly visits)',
+    ],
     positionType: 'Internship',
   },
 ];

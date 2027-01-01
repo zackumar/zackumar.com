@@ -2,7 +2,6 @@ import type { SVGProps } from 'react';
 
 type HandSVGProps = SVGProps<SVGSVGElement> & { grabbing?: boolean };
 
-// Pixel-art open and grabbing hands, like the classic Mac cursors.
 export default function HandSVG({ grabbing = false, ...props }: HandSVGProps) {
   return (
     <svg

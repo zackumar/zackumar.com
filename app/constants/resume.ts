@@ -6,12 +6,10 @@ export interface ResumeEntry {
   team?: string;
   location?: string;
   start: Date;
-  end?: Date; // omitted = current
+  end?: Date;
   highlights: string[];
 }
 
-// Work history comes from the same data as the home page timeline, so the two
-// can't drift apart.
 const workEntries: ResumeEntry[] = jobs.map((job) => ({
   title: job.position,
   organization: job.company,
@@ -19,10 +17,9 @@ const workEntries: ResumeEntry[] = jobs.map((job) => ({
   location: job.location,
   start: job.startDate,
   end: job.isCurrent ? undefined : job.endDate,
-  highlights: job.highlights,
+  highlights: job.highlights.map(({ text }) => text),
 }));
 
-// Roles that are on the resume but not on the home page timeline.
 const otherEntries: ResumeEntry[] = [
   {
     title: 'Undergraduate Teaching Assistant',

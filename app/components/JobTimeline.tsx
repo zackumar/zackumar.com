@@ -5,7 +5,7 @@ export interface Job {
   location: string;
   startDate: Date;
   endDate?: Date;
-  highlights: string[];
+  highlights: { text: string; resumeOnly?: boolean }[];
   positionType: string;
   isCurrent?: boolean;
 }
@@ -66,9 +66,11 @@ export function Job({ job }: { job: Job }) {
           {[job.team, job.location, job.positionType].filter(Boolean).join(' | ')}
         </p>
         <ul className="dark:text-white mt-4 list-disc space-y-1 pl-5 marker:text-pink-300">
-          {job.highlights.map((highlight) => (
-            <li key={highlight}>{highlight}</li>
-          ))}
+          {job.highlights
+            .filter(({ resumeOnly }) => !resumeOnly)
+            .map(({ text }) => (
+              <li key={text}>{text}</li>
+            ))}
         </ul>
       </div>
     </div>

@@ -6,6 +6,7 @@ import GithubSVG from '~/assets/GithubSVG';
 import LinkedinSVG from '~/assets/LinkedinSVG';
 import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from '~/constants/links';
 import { RESUME_PDF_PATH } from '~/constants/navigation';
+import { pageMeta } from '~/utils/pageMeta';
 import {
   type ResumeEntry,
   education,
@@ -17,14 +18,13 @@ import {
 import type { MetaFunction } from 'react-router';
 
 
-export const meta: MetaFunction = () => [
-  { title: 'Resume | Zack Umar' },
-  {
-    name: 'description',
-    content:
+export const meta: MetaFunction = () =>
+  pageMeta({
+    title: 'Resume | Zack Umar',
+    description:
       "Zack Umar's resume: software engineer at USAA, UTSA computer science graduate.",
-  },
-];
+    path: '/resume/',
+  });
 
 const monthYear = new Intl.DateTimeFormat('en-US', {
   month: 'short',

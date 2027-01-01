@@ -11,7 +11,6 @@ export const meta: MetaFunction = () => [
   { name: 'robots', content: 'noindex' },
 ];
 
-// Catches every address that isn't a page. Cloudflare serves it from 404.html.
 export default function NotFound() {
   const { pathname } = useLocation();
 
@@ -20,7 +19,6 @@ export default function NotFound() {
       <Header />
       <div className="flex grow items-center justify-center py-10">
         <WebFrame title="404.html" className="h-96 w-full max-w-2xl" canMaximize>
-          {/* Styled like a browser's defaults, as if the page had no CSS. */}
           <div className="p-2 font-[Times,'Times_New_Roman',serif] text-base leading-tight">
             <h1 className="my-[0.67em] text-[2em] font-bold">Not Found</h1>
             <p className="my-[1em]">

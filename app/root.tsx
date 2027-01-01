@@ -9,24 +9,23 @@ import {
 } from 'react-router';
 
 import stylesheet from '~/tailwind.css?url';
+import { pageMeta } from '~/utils/pageMeta';
 
 export const links: LinksFunction = () => [
   { rel: 'stylesheet', href: stylesheet },
+  { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
+  { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
 ];
 
-export const meta: MetaFunction = () => {
-  return [
-    { title: 'Zack Umar' },
-    {
-      name: 'description',
-      content:
-        "Hi, I'm Zackarya (Zack) Umar, software engineer and all around tech nerd.",
-    },
-  ];
-};
+export const meta: MetaFunction = () =>
+  pageMeta({
+    title: 'Zack Umar',
+    description:
+      "Hi, I'm Zackarya (Zack) Umar, software engineer and all around tech nerd.",
+    path: '/',
+  });
 
-// Dark is the default. Runs before first paint so the page never flashes the wrong theme. Keep in
-// sync with the toggle in components/Header.tsx.
+// Runs before first paint to avoid a theme flash. Keep in sync with Header.tsx.
 const themeScript = `
   try {
     document.documentElement.classList.toggle('dark', localStorage.getItem('theme') !== 'light');

@@ -20,8 +20,6 @@
   }
 }
 
-/* Gradient text. Each theme sets its own colors; `rainbow-light` forces the
-   light colors inside a light surface (like the resume card) in dark mode. */
 :root {
   /* Darker shades so every stop meets WCAG AA contrast (4.5:1) on white. */
   --rainbow-light: #7c3aed 50%, #db2777 70%, #b45309 94%;
@@ -44,15 +42,12 @@
   color: transparent;
 }
 
-/* Same outline and hard shadow as the windows (see WebFrame). */
 @utility retro-card {
   border: 1px solid #000;
   border-radius: var(--radius-md);
   box-shadow: 5px 5px 0 0 var(--color-pink-300);
 }
 
-/* Presses into its shadow when clicked. Set `--retro-shadow` to change the
-   shadow color on dark surfaces. */
 @utility retro-button {
   border: 1px solid #000;
   border-radius: var(--radius-md);
@@ -72,8 +67,7 @@
   }
 }
 
-/* Drag demo: a hand reaches the title bar, grabs it, pulls the window aside and
-   puts it back. Uses `transform` because real dragging uses `translate`. */
+/* Uses `transform` because real dragging uses `translate`. */
 .drag-demo {
   animation: drag-demo-window 3s ease-in-out;
 }

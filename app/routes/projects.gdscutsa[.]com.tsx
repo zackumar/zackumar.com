@@ -4,17 +4,17 @@ import Footer from '~/components/Footer';
 import ExternalSVG from '~/assets/ExternalSVG';
 import GithubSVG from '~/assets/GithubSVG';
 import { WebFrame } from '~/components/WebFrame';
+import { pageMeta } from '~/utils/pageMeta';
 
 import type { MetaFunction } from 'react-router';
 
-export const meta: MetaFunction = () => [
-  { title: 'gdscutsa.com | Zack Umar' },
-  {
-    name: 'description',
-    content:
+export const meta: MetaFunction = () =>
+  pageMeta({
+    title: 'gdscutsa.com | Zack Umar',
+    description:
       'How Zack Umar designed and built the Google Developer Student Clubs UTSA website.',
-  },
-];
+    path: '/projects/gdscutsa.com/',
+  });
 
 
 export default function Projects() {

@@ -3,8 +3,6 @@ import { Navigation } from '~/constants/navigation';
 import { useSyncExternalStore } from 'react';
 import SunSVG from '~/assets/SunSVG';
 
-// The `dark` class on <html> is the single source of truth for the theme. It's
-// set before paint by the script in root.tsx and changed by the toggle below.
 function subscribeToTheme(onChange: () => void) {
   const observer = new MutationObserver(onChange);
   observer.observe(document.documentElement, {
@@ -26,11 +24,18 @@ export default function Header() {
 
   return (
     <header className="flex flex-row justify-between pb-5">
-      <Link className="flex flex-row items-center space-x-2" to="/">
-        <span
-          className="h-5 w-5 rounded-full 
-        bg-sky-400"
-        ></span>
+      <Link className="group flex flex-row items-center space-x-2" to="/">
+        <svg
+          viewBox="0 0 32 32"
+          aria-hidden="true"
+          className="h-7 w-7 overflow-visible"
+        >
+          <use href="/favicon.svg#shadow" />
+          <use
+            href="/favicon.svg#window"
+            className="transition-[translate] duration-100 group-hover:-translate-px group-active:translate-1"
+          />
+        </svg>
         <p className="text-lg font-semibold text-black dark:text-white">ZU</p>
       </Link>
       <nav>

@@ -16,26 +16,23 @@ interface WebFrameProps {
   hint?: boolean;
   scrollY?: boolean;
   canMaximize?: boolean;
-  dragDemo?: boolean; // show a hand dragging this window, once per visit
+  dragDemo?: boolean;
 }
 
-// How much of the title bar always stays on the page, so a window can't be lost.
 const MIN_VISIBLE = 80;
 
-// The window grabbed last sits on top of any others that have been moved.
 let topZIndex = 10;
 
 const clamp = (value: number, min: number, max: number) =>
   Math.min(Math.max(value, min), max);
 
-// The demo plays once per visit, and never after a window has been grabbed.
 const DEMO_KEY = 'window-drag-demo-done';
 
 function isDemoDone() {
   try {
     return sessionStorage.getItem(DEMO_KEY) !== null;
   } catch {
-    return true; // storage is blocked
+    return true;
   }
 }
 
@@ -47,8 +44,6 @@ function markDemoDone() {
   }
 }
 
-// Lets a window be dragged by its title bar. The window is only shifted
-// visually, so the rest of the page keeps its layout.
 function useDrag(dragDemo: boolean, isMaximized: boolean) {
   const frameRef = useRef<HTMLDivElement>(null);
   const startRef = useRef({ x: 0, y: 0, minX: 0, maxX: 0, minY: 0, maxY: 0 });
@@ -63,8 +58,7 @@ function useDrag(dragDemo: boolean, isMaximized: boolean) {
     setOffset({ x: 0, y: 0 });
   };
 
-  // A narrower page could leave a moved window out of reach, so put it back.
-  // Height changes are ignored: phones fire those while scrolling.
+  // Only width matters: phones fire height changes while scrolling.
   useEffect(() => {
     if (!isMoved) return;
     const width = document.documentElement.clientWidth;
@@ -99,7 +93,6 @@ function useDrag(dragDemo: boolean, isMaximized: boolean) {
       setIsDemoing(false);
       if ((event.target as Element).closest('button')) return;
 
-      // Grabbed mid-demo: carry on from wherever the demo had moved it to.
       const demo = new DOMMatrix(getComputedStyle(frame).transform);
       const from = { x: offset.x + demo.e, y: offset.y + demo.f };
       setOffset(from);
@@ -136,7 +129,6 @@ function useDrag(dragDemo: boolean, isMaximized: boolean) {
 
   const frameProps = {
     ref: frameRef,
-    // Stay above the page until the glide back has finished.
     style:
       isMoved || isReturning
         ? { translate: `${offset.x}px ${offset.y}px`, zIndex }
@@ -185,7 +177,6 @@ export function WebFrame({
   const [isMain, setIsMain] = useState(true);
   const [isRoll, setIsRoll] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  // The window's height before it was maximized, or null when it isn't.
   const [maximizedFrom, setMaximizedFrom] = useState<number | null>(null);
   const {
     frameProps,
@@ -209,7 +200,6 @@ export function WebFrame({
   if (isLoading) status = 'Loading';
   else if (!isMain && !isRoll) status = 'Window closed';
 
-  // For buttons that disappear when pressed, so keyboard focus isn't lost.
   const focusFrame = () => frameRef.current?.focus({ preventScroll: true });
 
   const toggleMaximize = () => {
@@ -221,8 +211,6 @@ export function WebFrame({
     );
   };
 
-  // While maximized, Escape restores the window, Tab stays inside it, and the
-  // page behind stays put.
   useEffect(() => {
     if (!isMaximized) return;
     const root = document.documentElement;
@@ -284,7 +272,6 @@ export function WebFrame({
         </div>
       ) : null}
       {hint && animate && !isMaximized ? (
-        // Notes point at the window in its usual spot, so they hide once it moves.
         <div className="pointer-events-none absolute -right-40 hidden transition-opacity group-data-moved/frame:opacity-0 xl:block">
           {!isMain || isLoading ? (
             <svg
@@ -365,7 +352,6 @@ export function WebFrame({
           </button>
         ) : null}
         <button
-          // Only for looks when the window can't be closed.
           tabIndex={animate ? undefined : -1}
           aria-hidden={!animate || undefined}
           aria-label="Close window"
@@ -392,7 +378,6 @@ export function WebFrame({
         {status}
       </p>
       <div
-        // Focusable so it can be scrolled with the arrow keys.
         {...(scrollY
           ? { role: 'region', 'aria-label': `${title} contents`, tabIndex: 0 }
           : {})}
@@ -478,7 +463,6 @@ export function WebFrame({
   return (
     <>
       {frame}
-      {/* Holds the window's place so the page doesn't jump while it's maximized. */}
       {isMaximized ? <div style={{ height: maximizedFrom }} /> : null}
     </>
   );

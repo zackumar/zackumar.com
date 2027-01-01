@@ -11,7 +11,6 @@ import ExternalSVG from '~/assets/ExternalSVG';
 import JobTimeline from '~/components/JobTimeline';
 import { jobs } from '~/constants/work';
 
-
 export default function Index() {
   return (
     <main className="container mx-auto flex min-h-screen max-w-5xl flex-col p-5 pb-16">
@@ -34,9 +33,10 @@ export default function Index() {
               nerd.
             </h1>
             <p className="my-8 text-gray-700">
-              Software engineer with a passion for building and creating.
-              Interested in everything in tech, especially anything that
-              requires programming.
+              I work on payments at USAA, on a platform that handles millions of
+              transfers a month. Off the clock, I tinker with my homelab: three
+              tiny servers named Denial, Anger, and Bargaining, in a rack I 3D
+              printed.
             </p>
             <div className="mt-auto grid grid-cols-2 gap-2 sm:flex sm:flex-row sm:items-center sm:gap-0 sm:space-x-4">
               <a
@@ -69,7 +69,12 @@ export default function Index() {
             </div>
           </div>
           <div className="-order-1 col-span-1 h-[300px] w-full sm:h-[450px] md:order-0">
-            <WebFrame title="portrait.png" className="h-full" canMaximize dragDemo>
+            <WebFrame
+              title="portrait.png"
+              className="h-full"
+              canMaximize
+              dragDemo
+            >
               <img
                 src="/assets/images/zack.webp"
                 alt="Zack Umar"
@@ -79,25 +84,22 @@ export default function Index() {
           </div>
         </section>
         <div className="space-y-5">
-          <section
-            id="aboutme"
-            className="relative pt-8"
-          >
+          <section id="aboutme" className="relative pt-8">
             <h2 className="pb-8 text-3xl dark:text-white">About Me</h2>
             <WebFrame title="aboutme.txt" className="w-full">
               <div className="h-full bg-zinc-50 p-10 text-black dark:bg-zinc-800 dark:text-white">
                 <div className="space-y-5">
                   <p>
-                    I&apos;m a software engineer and UTSA grad. I have a serious passion for software engineering and
-                    any project that requires it. I&apos;m currently interested in
-                    full-stack development, but I&apos;m always open to learning
-                    new things.
+                    I'm a software engineer in San Antonio and a UTSA grad,
+                    where I co-founded the Google Developer Student Club chapter
+                    and built a Slack bot for the Computer Science department to
+                    help run CS tutoring. I like working across the whole stack,
+                    from React pages to the services behind them.
                   </p>
                   <p>
-                    Well-organized, problem solver, with high attention to detail.
-                    Fan of tennis, outdoor activities, 3D printing, amateur film
-                    photography, and sometimes (sometimes) reading. Oh. And music.
-                    Currently in love with{' '}
+                    Fan of tennis, cycling, 3D printing, amateur film
+                    photography, and sometimes (sometimes) reading. Oh. And
+                    music. Currently in love with{' '}
                     <a
                       href="https://open.spotify.com/artist/6zpptMjiapn5PB0Y5k3xWN"
                       target="_blank"
@@ -137,6 +139,12 @@ export default function Index() {
             <h2 className="pb-8 text-3xl dark:text-white">Work</h2>
 
             <JobTimeline jobs={jobs} />
+            <Link
+              className="mx-auto block w-fit bg-pink-300 px-5 py-2 text-black retro-button dark:[--retro-shadow:#fff]"
+              to={RESUME_PATH}
+            >
+              See full resume
+            </Link>
 
             {/* <div className="grid w-full grid-cols-1 gap-5 md:grid-cols-2">
               <a className="group" href="https://heb.com">

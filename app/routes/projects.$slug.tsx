@@ -15,6 +15,12 @@ export const meta: MetaFunction = (args) => {
     title: `${project.title} | Zack Umar`,
     description: project.summary,
     path: `${project.href}/`,
+    preview: project.cover
+      ? {
+          src: `/assets/images/previews/${project.slug}.jpg`,
+          alt: `${project.title}. A write-up by Zack Umar.`,
+        }
+      : undefined,
   });
 };
 

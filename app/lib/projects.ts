@@ -11,6 +11,8 @@ export interface ProjectFrontmatter {
   /** e.g. "Solo project" or "Designer/Developer" */
   role?: string;
   tags?: string[];
+  /** Photo for the link preview. Run `npm run previews` after changing it. */
+  cover?: string;
   links?: { live?: string; code?: string };
   /** Drafts show up in `npm run dev` but are left out of the built site. */
   draft?: boolean;
